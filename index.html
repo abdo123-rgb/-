@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل ستوري لاين التفاعلي | Articulate Storyline 360</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            story: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: rgba(79, 70, 229, 0.15);
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    main, main > div, #screenContainer, #screenContainer > div, .grid > div, .flex > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cairo', sans-serif;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    p, li, td, th, button, span, label, a, div {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.65);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .screen-animate {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .pill-badge-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      text-align: center;
+      vertical-align: middle;
+      padding-top: 0.62em !important;
+      padding-bottom: 0.26em !important;
+    }
+    .badge-num-center {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      font-family: 'Cairo', sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding-top: 0.08em;
+    }
+    #azkarBanner {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+    }
+    #azkarBanner.azkar-hidden {
+      transform: translate3d(-50%, -140%, 0) scale(0.96);
+      opacity: 0;
+      filter: blur(4px);
+      pointer-events: none;
+    }
+    #azkarBanner.azkar-visible {
+      transform: translate3d(-50%, 0, 0) scale(1);
+      opacity: 1;
+      filter: blur(0px);
+      pointer-events: auto;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; overflow: visible !important; }
+    }
+
+    .table-outer-pad {
+      width: 100%;
+      max-width: 100%;
+      padding: 10px 6px;
+      margin: 14px 0;
+      border-radius: 20px;
+      box-sizing: border-box;
+    }
+    .table-mobile-fit {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      display: block;
+      box-sizing: border-box;
+      border-radius: 14px;
+    }
+    .table-mobile-fit table {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      table-layout: auto;
+      border-collapse: collapse;
+      margin: 0 auto;
+    }
+    .table-mobile-fit th,
+    .table-mobile-fit td {
+      text-align: center !important;
+      vertical-align: middle !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      hyphens: none !important;
+      box-sizing: border-box;
+    }
+    .table-mobile-fit th {
+      padding: 0.45rem 0.25rem !important;
+      font-size: 7px !important;
+      line-height: 1.35 !important;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+    .table-mobile-fit td {
+      padding: 0.45rem 0.25rem !important;
+      font-size: 6.5px !important;
+      line-height: 1.4 !important;
+      letter-spacing: 0;
+    }
+    @media (min-width: 480px) {
+      .table-mobile-fit th {
+        padding: 0.55rem 0.4rem !important;
+        font-size: 8.5px !important;
+        line-height: 1.45 !important;
+      }
+      .table-mobile-fit td {
+        padding: 0.55rem 0.4rem !important;
+        font-size: 8px !important;
+        line-height: 1.5 !important;
+      }
+    }
+    @media (min-width: 640px) {
+      .table-outer-pad {
+        padding: 16px 14px;
+        margin: 16px 0;
+      }
+      .table-mobile-fit th {
+        padding: 0.75rem 0.65rem !important;
+        font-size: 10.5px !important;
+        line-height: 1.5 !important;
+      }
+      .table-mobile-fit td {
+        padding: 0.7rem 0.65rem !important;
+        font-size: 10px !important;
+        line-height: 1.55 !important;
+      }
+    }
+
+    header button,
+    header a,
+    aside button,
+    aside a,
+    #floatingNavPill,
+    #floatingNavPill button,
+    #floatingNavPill span,
+    #floatingNavPill i {
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    header button i.fa-solid {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      height: auto !important;
+      line-height: 1 !important;
+      margin: 0 !important;
+      flex-shrink: 0;
+    }
+
+    /* Swipeable Question Card Styles */
+    .question-swipe-card {
+      position: relative;
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, box-shadow 0.2s ease;
+    }
+    .question-swipe-card.is-dragging {
+      transition: none !important;
+      cursor: grabbing;
+      box-shadow: 0 22px 44px -12px rgba(79, 70, 229, 0.28);
+    }
+    .swipe-direction-badge {
+      pointer-events: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 55;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(8px);
+    }
+    .swipe-badge-right {
+      right: 14px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #ffffff;
+    }
+    .swipe-badge-left {
+      left: 14px;
+      background: linear-gradient(135deg, #0d9488, #059669);
+      color: #ffffff;
+    }
+
+    #floatingNavPill {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 42;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 9999px;
+      background: rgba(241, 245, 249, 0.96);
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.25), 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      max-width: calc(100vw - 1.25rem);
+    }
+    html.dark #floatingNavPill {
+      background: rgba(30, 41, 59, 0.96);
+      border-color: rgba(71, 85, 105, 0.85);
+      box-shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.65);
+    }
+    .pill-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (min-width: 640px) {
+      .pill-nav-btn {
+        padding: 10px 22px;
+        font-size: 14px;
+        gap: 8px;
+      }
+    }
+    .pill-nav-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pill-nav-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+    .pill-nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+    #pillPrevBtn {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    #pillNextBtn {
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.38);
+    }
+    #pillCounter {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #334155;
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    @media (min-width: 640px) {
+      #pillCounter {
+        font-size: 14px;
+        padding: 0 8px;
+      }
+    }
+    html.dark #pillCounter {
+      color: #e2e8f0;
+    }
+    @media print {
+      #floatingNavPill, .swipe-direction-badge { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-dvh flex flex-col overflow-x-hidden">
+
+  <!-- Swipe Direction Indicators -->
+  <div id="swipeBadgeRight" class="swipe-direction-badge swipe-badge-right no-print">
+    <i class="fa-solid fa-arrow-right"></i>
+    <span>السؤال التالي</span>
+  </div>
+  <div id="swipeBadgeLeft" class="swipe-direction-badge swipe-badge-left no-print">
+    <span>السؤال السابق</span>
+    <i class="fa-solid fa-arrow-left"></i>
+  </div>
+
+  <!-- Serene Mobile-Style Azkar Notification Banner -->
+  <div id="azkarBanner" role="status" aria-live="polite" onclick="dismissAzkarNotification()" title="اضغط لإخفاء التذكير" class="azkar-hidden fixed top-3 sm:top-4 left-1/2 z-[60] w-[calc(100vw-1.5rem)] max-w-md cursor-pointer select-none no-print">
+    <div class="relative overflow-hidden rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-emerald-200/90 dark:border-emerald-800/70 shadow-2xl shadow-emerald-950/15 dark:shadow-black/50 px-3.5 py-3 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/20">
+        <i id="azkarIcon" class="fa-solid fa-mosque text-base"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2 mb-0.5">
+          <span id="azkarTag" class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 tracking-wide">تذكير وذِكر</span>
+          <span class="text-[10px] text-slate-400 dark:text-slate-500 font-medium">الآن</span>
+        </div>
+        <p id="azkarText" class="font-heading font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
+          اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ
+        </p>
+      </div>
+      <div id="azkarTimerBar" class="absolute bottom-0 right-0 left-0 h-[2.5px] bg-gradient-to-l from-emerald-500 via-teal-400 to-sky-400 origin-right"></div>
+    </div>
+  </div>
+
+  <!-- Toast / Message Box -->
+  <div id="toastBox" role="status" aria-live="polite" class="fixed bottom-10 sm:bottom-8 left-3 right-3 sm:right-auto sm:left-5 z-50 hidden max-w-sm mx-auto sm:mx-0 bg-slate-900 dark:bg-indigo-950 text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl border border-indigo-500/40 flex items-center gap-3 transition-all duration-300">
+    <i id="toastIcon" class="fa-solid fa-circle-info text-indigo-400 text-xl shrink-0"></i>
+    <p id="toastText" class="text-xs sm:text-sm font-medium leading-relaxed"></p>
+  </div>
+
+  <!-- Floating Bottom Navigation Pill -->
+  <div id="floatingNavPill" role="navigation" aria-label="أزرار التنقل بين الشاشات" class="no-print">
+    <button type="button" id="pillPrevBtn" onclick="goToScreen(appState.currentScreen - 1)" class="pill-nav-btn" aria-label="الشاشة السابقة">
+      <i class="fa-solid fa-arrow-right text-xs sm:text-sm"></i>
+      <span>السابق</span>
+    </button>
+
+    <span id="pillCounter" aria-live="polite">1 / 8</span>
+
+    <button type="button" id="pillNextBtn" onclick="goToScreen(appState.currentScreen + 1)" class="pill-nav-btn" aria-label="الشاشة التالية">
+      <span>التالي</span>
+      <i class="fa-solid fa-arrow-left text-xs sm:text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Top Academic Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="toggleSidebar()" class="w-9 h-9 sm:w-10 sm:h-10 lg:hidden rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0 inline-flex items-center justify-center leading-none" aria-label="فتح أو إغلاق القائمة">
+          <i class="fa-solid fa-bars text-sm sm:text-base leading-none block"></i>
+        </button>
+        <div onclick="goToScreen(0)" class="flex items-center gap-2 sm:gap-3 cursor-pointer group min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition shrink-0">
+            <i class="fa-solid fa-cubes text-base sm:text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-heading font-extrabold text-[11px] sm:text-base text-slate-900 dark:text-white leading-snug truncate">
+              شرح برنامج ستوري لاين (Storyline)
+            </h1>
+            <p class="text-[11px] sm:text-xs font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 leading-normal py-0.5 whitespace-nowrap">
+              <span>اذكر اللّه</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden md:flex flex-col w-52 lg:w-80 shrink-0">
+        <div class="flex justify-between text-xs font-semibold mb-1">
+          <span class="text-slate-500 dark:text-slate-400">تقدم الإبحار في الدليل</span>
+          <span id="progressPercentText" class="text-indigo-600 dark:text-indigo-400">13%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="topProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-sky-500 rounded-full transition-all duration-500" style="width: 12.5%;"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button onclick="goToScreen(6)" title="الانتقال إلى الاختبار التفاعلي (99 سؤالاً)" class="w-9 h-9 sm:w-auto sm:h-10 sm:px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-400/50 text-xs font-extrabold inline-flex items-center justify-center sm:gap-1.5 transition shrink-0 leading-none">
+          <i class="fa-solid fa-clipboard-check text-amber-600 dark:text-amber-400 text-sm leading-none block"></i>
+          <span class="hidden sm:inline">اختبار ستوري لاين (99)</span>
+        </button>
+
+        <button onclick="goToScreen(2)" title="مخطط المشغلات والمتغيرات والطبقات" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition inline-flex items-center justify-center shrink-0 leading-none" aria-label="منطق المشغلات والمتغيرات">
+          <i class="fa-solid fa-diagram-project text-sky-600 dark:text-sky-400 text-sm leading-none block"></i>
+        </button>
+
+        <button onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition inline-flex items-center justify-center shrink-0 leading-none" aria-label="تبديل المظهر">
+          <i id="themeIcon" class="fa-solid fa-moon text-sm leading-none block"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileHeaderSecondRow" class="md:hidden px-3 pb-2 pt-0.5 flex items-center gap-2.5 bg-white/95 dark:bg-slate-900/95">
+      <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">تقدم الإبحار:</span>
+      <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="mobileProgressBar" class="h-full bg-gradient-to-l from-indigo-600 to-sky-500 rounded-full transition-all duration-500" style="width: 12.5%;"></div>
+      </div>
+      <span id="mobileProgressText" class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">13%</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative overflow-x-clip pt-[5.75rem] md:pt-16">
+
+    <!-- Persistent Navigation Sidebar -->
+    <aside id="sidebarNav" class="fixed lg:sticky top-0 lg:top-16 right-0 z-50 lg:z-30 h-dvh lg:h-[calc(100dvh-4rem)] w-[82vw] max-w-72 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out p-4 no-print shadow-2xl lg:shadow-none shrink-0">
+      <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-compass"></i> فهرس الدليل (8)
+        </span>
+        <div class="flex items-center gap-2">
+          <span id="visitedCounterBadge" class="text-[11px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2.5 py-1 rounded-full font-bold pill-badge-center">1 / 8</span>
+          <button onclick="closeSidebarMobile()" class="lg:hidden w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center" aria-label="إغلاق القائمة">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav id="sidebarList" class="space-y-1.5 pb-6"></nav>
+    </aside>
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 z-[45] hidden lg:hidden backdrop-blur-sm"></div>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="flex-1 min-w-0 w-full p-3.5 sm:p-6 lg:p-8 pb-24 sm:pb-24 flex flex-col justify-between">
+      <div class="min-w-0">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 mb-5 pb-3.5 border-b border-slate-200/80 dark:border-slate-800 no-print">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 min-w-0">
+            <span class="bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold px-2.5 py-1 rounded-lg shrink-0 pill-badge-center" id="screenBadge">شاشة 1 من 8</span>
+            <i class="fa-solid fa-chevron-left text-[10px] shrink-0"></i>
+            <span id="unitBadge" class="font-semibold text-slate-700 dark:text-slate-300 truncate">مدخل برنامج ستوري لاين</span>
+          </div>
+
+          <button onclick="openUnitQuizModal()" id="unitQuizBtn" class="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-400/50 text-xs sm:text-sm font-bold flex items-center gap-2 transition shrink-0">
+            <i class="fa-solid fa-clipboard-question"></i>
+            <span>اختبر فهمك في هذا المحور</span>
+          </button>
+        </div>
+
+        <div id="screenContainer" class="screen-animate min-w-0"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Unit Mini-Quiz Modal -->
+  <div id="unitQuizModal" role="dialog" aria-modal="true" aria-labelledby="unitQuizTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-5 sm:p-8 shadow-2xl max-h-[88dvh] overflow-y-auto">
+      <div class="flex items-start sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-award text-xl"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="unitQuizTitle" class="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">اختبار تكويني سريع</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">تقويم ذاتي فوري لمفاهيم ستوري لاين</p>
+          </div>
+        </div>
+        <button onclick="closeUnitQuizModal()" aria-label="إغلاق نافذة الاختبار" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-600 dark:text-slate-300 hover:text-rose-600 flex items-center justify-center transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="unitQuizBody" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <script>
+    const screensMeta = [
+      { id: 0, title: "الواجهة: مدخل برنامج ستوري لاين وخريطة العمل", unit: "مدخل برنامج ستوري لاين", icon: "fa-cubes" },
+      { id: 1, title: "واجهة البرنامج، المشاهد (Scenes)، الشرائح (Slides)، والخط الزمني", unit: "الواجهة والخط الزمني", icon: "fa-layer-group" },
+      { id: 2, title: "المشغلات (Triggers)، الحالات (States)، والطبقات (Layers)", unit: "المشغلات والحالات والطبقات", icon: "fa-bolt" },
+      { id: 3, title: "المتغيرات (Variables)، الشروط (Conditions)، وحساب الدرجات", unit: "المتغيرات والشروط", icon: "fa-code-branch" },
+      { id: 4, title: "الاختبارات التفاعلية، التغذية الراجعة، ومشاهدة الشاشة (Screen Recording)", unit: "الاختبارات وتسجيل الشاشة", icon: "fa-circle-check" },
+      { id: 5, title: "معايير النشر: SCORM وxAPI وHTML5 والمواءمة مع LMS", unit: "النشر ومعايير LMS", icon: "fa-cloud-arrow-up" },
+      { id: 6, title: "الاختبار التفاعلي الشامل على ستوري لاين (99 سؤالاً)", unit: "الاختبار الشامل", icon: "fa-clipboard-check" },
+      { id: 7, title: "خلاصة التطبيق العملي وقائمة فحص المصمم التعليمي", unit: "الخلاصة وقائمة الفحص", icon: "fa-award" }
+    ];
+
+    let appState = {
+      currentScreen: 0,
+      visited: new Set([0]),
+      activeTriggerStep: 0,
+      activeVarType: 0,
+      quizAnswers: {},
+      quizSubmitted: false,
+      quizScore: 0,
+      quizIndex: 0,
+      quizFilter: "all"
+    };
+
+    const unitQuizzes = {
+      "مدخل برنامج ستوري لاين": [
+        {
+          q: "ما الميزة الجوهرية لبرنامج Articulate Storyline في إنتاج المقررات الإلكترونية التفاعلية؟",
+          options: [
+            "الجمع بين سهولة التصميم البصري الشبيه بالعروض التقديمية وبين بناء التفاعلات والمتغيرات والاختبارات دون تعقيد برمجي",
+            "الاقتصار على تصدير ملفات نصية غير تفاعلية فقط",
+            "العمل كنظام إدارة تعلم LMS بدلاً من أداة تأليف للمحتوى",
+            "عدم دعم معايير النشر القياسية مثل SCORM وHTML5"
+          ],
+          correct: 0,
+          explain: "يجمع ستوري لاين بين واجهة مألوفة للمصممين ومحرك قوي للمشغلات والحالات والمتغيرات والاختبارات ونشر SCORM/HTML5."
+        }
+      ],
+      "الواجهة والخط الزمني": [
+        {
+          q: "ما الفرق العملي بين المشهد (Scene) والشريحة (Slide) في ستوري لاين؟",
+          options: [
+            "المشهد وحدة تنظيمية تجمع مجموعة من الشرائح المرتبطة بموضوع أو وحدة تعليمية لتسهيل عرض الهيكل والتنقل في Story View",
+            "المشهد هو أداة لتلوين الخطوط فقط بينما الشريحة هي ملف صوتي خارجي",
+            "لا يمكن إنشاء أكثر من شريحة واحدة داخل المشهد الواحد",
+            "المشهد يظهر للطالب كقائمة منسدلة ولا يحتوي على شرائح"
+          ],
+          correct: 0,
+          explain: "في Story View يمثل المشهد (Scene) مجموعة منظمة من الشرائح (Slides) التي تبني تسلسل الخبرة التعليمية."
+        }
+      ],
+      "المشغلات والحالات والطبقات": [
+        {
+          q: "أي عنصر مسؤول عن تغيير شكل أو مظهر زر أو شخصية عند التمرير أو النقر دون إنشاء شريحة جديدة؟",
+          options: [
+            "الحالات (States) المرتبطة بمشغل (Trigger) يغير الحالة",
+            "إعدادات حجم الصفحة فقط",
+            "تصدير المشروع إلى ملف PDF",
+            "إخفاء الخط الزمني (Timeline)"
+          ],
+          correct: 0,
+          explain: "تسمح الحالات (States) بتغيير مظهر الكائن (مثل Normal وHover وSelected وVisited أو حالات مخصصة) استجابة لتفاعل المتعلم."
+        }
+      ],
+      "المتغيرات والشروط": [
+        {
+          q: "متى نحتاج إلى استخدام متغير (Variable) مع شرط (Condition) في ستوري لاين؟",
+          options: [
+            "عند تتبع حالة أو قيمة عبر أكثر من شريحة (مثل اسم المتعلم، أو عدد البطاقات التي تم استعراضها، أو إتمام مهام فرعية) لفتح زر أو شرط معين",
+            "عند إدراج صورة ثابتة لا تتغير أبداً",
+            "عند تغيير لون خلفية شريحة واحدة فقط مرة واحدة",
+            "عند ضبط هامش الصفحة"
+          ],
+          correct: 0,
+          explain: "المتغيرات تحتفظ بقيم مثل النصوص أو الأرقام أو الصواب/الخطأ عبر الشرائح، وتعمل الشروط (If / Else) على ضبط تنفيذ المشغلات بناءً على تلك القيم."
+        }
+      ],
+      "الاختبارات وتسجيل الشاشة": [
+        {
+          q: "ما الفرق بين أسئلة Form View وأسئلة Freeform في ستوري لاين؟",
+          options: [
+            "Form View تعتمد على قوالب أسئلة جاهزة ومهيكلة (كالاختيار من متعدد والصح والخطأ والمطابقة)، بينما Freeform تحوّل أي عناصر مصممة على الشريحة إلى تفاعل أو سؤال تقييمي",
+            "Form View لا تقبل التغذية الراجعة بينما Freeform لا تحتسب الدرجات مطلقاً",
+            "Freeform متاحة فقط للأسئلة المقالية الطويلة",
+            "لا يوجد فرق بينهما في الإعداد أو التقييم"
+          ],
+          correct: 0,
+          explain: "توفر Form View قوالب جاهزة سريعة، بينما تمنح Freeform حرية تصميم عناصر بصرية مخصصة ثم تحويلها إلى سؤال تفاعلي (مثل Pick One أو Drag and Drop)."
+        }
+      ],
+      "النشر ومعايير LMS": [
+        {
+          q: "لماذا نختار معيار SCORM أو xAPI عند نشر مقرر ستوري لاين لبيئة إدارة تعلم (LMS)؟",
+          options: [
+            "لتمكين منصة LMS من تتبع إتمام المتعلم للشرائح ودرجاته وحالة النجاح/الرسوب وتسجيل بيانات التفاعل",
+            "لتحويل المشروع إلى فيديو صامت لا يتفاعل مع المنصة",
+            "لحذف جميع المشغلات والمتغيرات قبل الرفع",
+            "لأن ملفات HTML5 لا تعمل في المتصفحات الحديثة"
+          ],
+          correct: 0,
+          explain: "معايير النشر مثل SCORM وxAPI توفر لغة تفاهم قياسية بين حزمة المقرر ونظام إدارة التعلم (LMS) لتتبع التقدم والدرجات."
+        }
+      ],
+      "الاختبار الشامل": [
+        {
+          q: "ما الخطوة الذهبية قبل البدء ببناء المشغلات والمتغيرات المعقدة في ستوري لاين؟",
+          options: [
+            "تسمية الكائنات والطبقات والمتغيرات بوضوح ورسم خريطة التدفق والسيناريو التعليمي",
+            "وضع كل العناصر في طبقة واحدة دون تسمية",
+            "تجاهل اختبار المعاينة (Preview) أثناء البناء",
+            "تأجيل مراجعة الشروط حتى نهاية المشروع"
+          ],
+          correct: 0,
+          explain: "التسمية الواضحة والتخطيط المسبق للمسارات والحالات والمتغيرات يمنعان تضارب المشغلات ويسهّلان الصيانة."
+        }
+      ],
+      "الخلاصة وقائمة الفحص": [
+        {
+          q: "كيف نضمن تجربة تعلم متكاملة في ستوري لاين؟",
+          options: [
+            "بربط الأهداف التعليمية بالتفاعل الهادف، وتوضيح التغذية الراجعة، واختبار المعاينة والنشر على بيئة الهدف",
+            "بالإكثار العشوائي من الحركات دون هدف تعليمي",
+            "بإخفاء أزرار التنقل دون مسار بديل",
+            "بتجاهل أحجام الخطوط والتباين البصري"
+          ],
+          correct: 0,
+          explain: "التصميم التعليمي الفعّال يجعل التفاعل والحركة والاختبارات في خدمة الهدف التعليمي ووضوح تجربة المتعلم."
+        }
+      ]
+    };
+
+    const storylineQuizBank = [
+    {
+        "id": 1,
+        "q": "1. في عرض القصة (Story View)، ماذا يمثل الربط بين الشرائح بالأسهم؟",
+        "options": [
+            "مسار التنقل والتتابع المنطقي أو الشرطي بين الشرائح والمشاهد",
+            "حجم ملف الصوت فقط",
+            "عدد الخطوط المستخدمة في المشروع",
+            "سرعة الإنترنت لدى الطالب"
+        ],
+        "correct": 0,
+        "explain": "تُظهر الأسهم في Story View مسارات الانتقال المحددة عبر المشغلات بين الشرائح والمشاهد."
+    },
+    {
+        "id": 2,
+        "q": "2. ما الفرق الأساسي بين Story View وSlide View في ستوري لاين؟",
+        "options": [
+            "Story View يعرض الخريطة العامة للمشاهد والشرائح ومسارات الربط، بينما Slide View يعرض تفاصيل الشريحة وطبقاتها والخط الزمني والمشغلات",
+            "Story View مخصص لتعديل الألوان فقط وSlide View مخصص للنشر فقط",
+            "لا يوجد فرق بينهما سوى تكبير الخط",
+            "Slide View يعرض كامل المشروع دفعة واحدة ولا يسمح بتحرير العناصر"
+        ],
+        "correct": 0,
+        "explain": "Story View يمنح رؤية معمارية للمشاهد والشرائح والانتقالات، بينما Slide View هو بيئة التصميم والتحرير التفصيلية للشريحة."
+    },
+    {
+        "id": 3,
+        "q": "3. ما وظيفة المشهد (Scene) في تنظيم مشروع ستوري لاين؟",
+        "options": [
+            "تجميع مجموعة من الشرائح المرتبطة بموضوع أو وحدة أو نشاط لتسهيل قراءة الهيكل وإدارته",
+            "إضافة تأثير ظل على النصوص تلقائياً",
+            "تحويل المشروع إلى ملف صوتي MP3",
+            "حذف الشرائح غير المستخدمة من القرص الصلب"
+        ],
+        "correct": 0,
+        "explain": "المشهد (Scene) وحدة تنظيمية تجمع الشرائح ذات الصلة لتبسيط إدارة المشروع في Story View."
+    },
+    {
+        "id": 4,
+        "q": "4. ما المقصود بالطبقة الأساسية (Base Layer) مقارنة بالطبقات الإضافية (Slide Layers)؟",
+        "options": [
+            "الطبقة الأساسية هي الأساس الثابت للشريحة، بينما الطبقات الإضافية تظهر فوقها كعناصر أو نوافذ إضافية عند الحاجة",
+            "الطبقة الأساسية مخفية دائماً ولا تظهر للمتعلم",
+            "الطبقات الإضافية تحذف الطبقة الأساسية عند ظهورها",
+            "الطبقة الأساسية موجودة في ملفات الفيديو فقط"
+        ],
+        "correct": 0,
+        "explain": "تتكوّن كل شريحة من Base Layer ويمكن إضافة Slide Layers فوقها لعرض شروحات أو تلميحات أو تغذية راجعة."
+    },
+    {
+        "id": 5,
+        "q": "5. ما وظيفة الخط الزمني (Timeline) في ستوري لاين؟",
+        "options": [
+            "تحديد توقيت ظهور واختفاء الكائنات ومزامنة الصوت والحركة والرسوم على الشريحة أو الطبقة",
+            "إدارة حسابات المستخدمين في منصة LMS",
+            "ضغط حجم ملف المشروع .story",
+            "تغيير دقة شاشة الحاسوب"
+        ],
+        "correct": 0,
+        "explain": "الخط الزمني يضبط الزمن بالثواني لظهور الكائنات ومدة بقائها وتزامنها مع الصوت أو الحركات."
+    },
+    {
+        "id": 6,
+        "q": "6. ما فائدة نقاط الإشارة (Cue Points) على الخط الزمني؟",
+        "options": [
+            "تحديد نقاط زمنية مرجعية لمزامنة ظهور عنصر أو حركة أو تفعيل مشغل عند وصول المؤشر الزمني",
+            "تكبير حجم الشريحة إلى 4K",
+            "ترجمة النصوص تلقائياً",
+            "ضغط ملفات الفيديو"
+        ],
+        "correct": 0,
+        "explain": "تساعد نقاط الإشارة (Cue Points) في مزامنة الأحداث والمشغلات مع توقيت معين على الخط الزمني."
+    },
+    {
+        "id": 7,
+        "q": "7. ما الفرق بين (When timeline starts) و(When timeline reaches) في المشغلات؟",
+        "options": [
+            "الأول يبدأ عند بداية زمن الشريحة/الطبقة، والثاني يبدأ عند وصول المؤشر الزمني إلى نقطة محددة أو Cue Point",
+            "كلاهما يعمل فقط عند النقر بالماوس",
+            "الثاني يعمل فقط عند إغلاق المتصفح",
+            "لا فرق بينهما مطلقاً"
+        ],
+        "correct": 0,
+        "explain": "When timeline starts يُفعل عند بدء الزمن، بينما When timeline reaches يُفعل عند بلوغ توقيت محدد أو نقطة إشارة."
+    },
+    {
+        "id": 8,
+        "q": "8. ما المقصود بـ (Slide Properties) المتعلقة بإعادة زيارة الشريحة (When revisiting)؟",
+        "options": [
+            "تحديد سلوك الشريحة عند العودة إليها: Automatic decide، Resume saved state، أو Reset to initial state",
+            "تحديد دقة ألوان الشاشة",
+            "تغيير لغة واجهة ويندوز",
+            "تصدير الشريحة كصورة ثابتة فقط"
+        ],
+        "correct": 0,
+        "explain": "تتحكم إعدادات إعادة الزيارة في استعادة حالة الكائنات أو إعادتها لوضعها الابتدائي أو السماح للبرنامج بتقرير ذلك تلقائياً."
+    },
+    {
+        "id": 9,
+        "q": "9. متى نختار (Reset to initial state) لخاصية When revisiting في شريحة نشاط أو اختبار؟",
+        "options": [
+            "عندما نريد إعادة الكائنات وحالاتها إلى وضعها الأولي عند عودة المتعلم إلى الشريحة لبدء محاولة جديدة منظمة",
+            "عندما نريد إخفاء الشريحة من الفهرس نهائياً",
+            "عندما نريد تصدير الشريحة كملف PDF",
+            "عندما نريد تعطيل الصوت في كامل المشروع"
+        ],
+        "correct": 0,
+        "explain": "إعادة التهيئة إلى الحالة الأولية (Reset to initial state) مفيدة عند رغبة المصمم في إعادة ضبط عناصر الشريحة عند العودة إليها."
+    },
+    {
+        "id": 10,
+        "q": "10. متى يُفضل استخدام (Resume saved state) عند إعادة زيارة الشريحة؟",
+        "options": [
+            "عندما نريد الاحتفاظ بحالة الكائنات والتفاعلات كما تركها المتعلم سابقاً عند عودته إلى الشريحة",
+            "عندما نريد حذف إجابات المتعلم تلقائياً دون تنبيه",
+            "عندما نريد تغيير أبعاد الشريحة",
+            "عندما نريد إلغاء المشغلات"
+        ],
+        "correct": 0,
+        "explain": "يحفظ Resume saved state حالة العناصر والتفاعلات كما تركها المتعلم في زيارته السابقة."
+    },
+    {
+        "id": 11,
+        "q": "11. ماذا تفعل خاصية (Show until end) أو ضبط مدة كائن على الخط الزمني؟",
+        "options": [
+            "تحديد ما إذا كان الكائن سيستمر في الظهور حتى نهاية زمن الشريحة أو يختفي عند توقيت معين",
+            "تغيير نوع الخط إلى Arial",
+            "إرسال الدرجة إلى LMS",
+            "إضافة صوت خلفية تلقائي"
+        ],
+        "correct": 0,
+        "explain": "يتحكم شريط الكائن على الخط الزمني في لحظة دخوله ولحظة خروجه أو استمراره حتى نهاية الخط الزمني."
+    },
+    {
+        "id": 12,
+        "q": "12. ما فائدة قفل كائن أو إخفاؤه من أيقونة العين/القفل في لوحة الخط الزمني؟",
+        "options": [
+            "تسهيل تحديد الكائنات المتراكبة ومنع تحريكها أو تعديلها بالخطأ أثناء التصميم",
+            "حذف الكائن من المشروع نهائياً",
+            "زيادة سرعة تصدير SCORM",
+            "تحويل الكائن إلى سؤال تقييمي"
+        ],
+        "correct": 0,
+        "explain": "إخفاء الكائنات أو قفلها في Timeline يسهّل العمل على الشرائح المزدحمة بالعناصر المتراكبة."
+    },
+    {
+        "id": 13,
+        "q": "13. أين يظهر ترتيب الكائنات من حيث العلو والانخفاض البصري (Z-Order) على الشريحة؟",
+        "options": [
+            "في لوحة الخط الزمني (Timeline) حيث يكون الكائن الأعلى ترتيباً في القائمة هو الأقرب للواجهة الأمامية",
+            "في نافذة إعدادات النشر فقط",
+            "في شريط العنوان العلوي لنظام التشغيل",
+            "في مجلد حفظ ملفات .story"
+        ],
+        "correct": 0,
+        "explain": "الكائنات الموجودة في أعلى قائمة الخط الزمني تظهر فوق الكائنات الواقعة أسفلها عند التراكب."
+    },
+    {
+        "id": 14,
+        "q": "14. ما فائدة الشريحة الرئيسية (Slide Master) في ستوري لاين؟",
+        "options": [
+            "توحيد التصميم والهوية البصرية والعناصر المتكررة وتخطيطات الشرائح عبر المشروع وتعديلها من مكان مركزي",
+            "إجراء اختبارات إحصائية على درجات الطلاب",
+            "تحويل النصوص إلى ملفات فيديو MP4",
+            "إدارة صلاحيات المشرفين في LMS"
+        ],
+        "correct": 0,
+        "explain": "تساعد Slide Master في الحفاظ على اتساق التصميم والخطوط والخلفيات والتخطيطات بسهولة عبر الشرائح."
+    },
+    {
+        "id": 15,
+        "q": "15. إذا أضفت زراً أو شعاراً في Slide Master، فكيف يظهر في الشرائح المبنية على هذا التخطيط؟",
+        "options": [
+            "يظهر تلقائياً وفق التخطيط المحدد دون الحاجة لتكرار إضافته يدوياً في كل شريحة على حدة",
+            "يظهر فقط في وضع المعاينة ولا يظهر عند النشر",
+            "يظهر مقلوباً في أسفل الشاشة",
+            "يحذف بقية عناصر الشريحة"
+        ],
+        "correct": 0,
+        "explain": "العناصر والتخطيطات في Slide Master تنعكس على الشرائح المرتبطة بها لتوفير الوقت وضمان الاتساق."
+    },
+    {
+        "id": 16,
+        "q": "16. ما ترتيب تنفيذ المشغلات (Triggers) على كائن أو شريحة في ستوري لاين؟",
+        "options": [
+            "تُنفذ من الأعلى إلى الأسفل بحسب ترتيبها في لوحة المشغلات (Triggers Panel)",
+            "تُنفذ عشوائياً في كل مرة",
+            "تُنفذ من الأسفل إلى الأعلى فقط",
+            "لا تتأثر بترتيبها أبداً"
+        ],
+        "correct": 0,
+        "explain": "يُنفذ ستوري لاين المشغلات بالترتيب الرأسي من الأعلى إلى الأسفل، لذا فإن ترتيب المشغل قبل أو بعد Jump to slide أو متغير أمر حاسم."
+    },
+    {
+        "id": 17,
+        "q": "17. إذا وضعنا مشغل (Jump to next slide) قبل مشغل (Adjust variable)، فماذا يحدث غالباً؟",
+        "options": [
+            "قد ينتقل للشريحة التالية قبل تعديل قيمة المتغير في الشريحة الحالية",
+            "يتم تعديل المتغير تلقائياً في الشريحة القادمة دائماً",
+            "يتوقف البرنامج عن العمل",
+            "يتم حذف الشريحة التالية"
+        ],
+        "correct": 0,
+        "explain": "لأن الانتقال يغادر الشريحة فوراً، يجب وضع مشغل تعديل المتغير قبل مشغل الانتقال للشريحة التالية."
+    },
+    {
+        "id": 18,
+        "q": "18. ما وظيفة (Slide Layer) في ستوري لاين؟",
+        "options": [
+            "إظهار محتوى تفاعلي أو نافذة منبثقة أو تغذية راجعة فوق الشريحة الأساسية دون الانتقال لشريحة جديدة",
+            "حذف الشريحة الأساسية نهائياً",
+            "تغيير إعدادات الصوت في نظام التشغيل",
+            "إنشاء ملف قاعدة بيانات خارجي"
+        ],
+        "correct": 0,
+        "explain": "تُستخدم الطبقات (Layers) لعرض تفاصيل إضافية أو تلميحات أو نوافذ تغذية راجعة فوق الشريحة الأساسية مع الحفاظ على سياقها."
+    },
+    {
+        "id": 19,
+        "q": "19. ما وظيفة خاصية (Hide other slide layers) في خصائص الطبقة؟",
+        "options": [
+            "إخفاء باقي الطبقات المفتوحة تلقائياً عند إظهار هذه الطبقة لتجنب تراكب النوافذ",
+            "إخفاء الطبقة الأساسية والشبكة",
+            "إغلاق البرنامج بعد النشر",
+            "حذف الخط الزمني للطبقة"
+        ],
+        "correct": 0,
+        "explain": "تمنع هذه الخاصية تراكب عدة طبقات فوق بعضها عند التنقل بين أزرار تعرض طبقات مختلفة."
+    },
+    {
+        "id": 20,
+        "q": "20. ما وظيفة خاصية (Hide objects on base layer) عند تفعيلها في طبقة إضافية؟",
+        "options": [
+            "إخفاء الكائنات الموجودة على الطبقة الأساسية مؤقتاً أثناء عرض هذه الطبقة لجعل تركيز المتعلم على محتوى الطبقة",
+            "حذف كائنات الطبقة الأساسية من المشروع",
+            "إيقاف تشغيل الصوت في الشريحة",
+            "نقل الطبقة إلى مشهد آخر"
+        ],
+        "correct": 0,
+        "explain": "تُخفي هذه الخاصية عناصر الطبقة الأساسية أثناء عرض الطبقة لزيادة التركيز البصري وتقليل التشتيت."
+    },
+    {
+        "id": 21,
+        "q": "21. متى نستخدم الحالة المدمجة (Visited) لكائن أو زر؟",
+        "options": [
+            "لإظهار أن المتعلم قد نقر أو زار هذا العنصر سابقاً بتغيير شكله أو لونه أو إضافة علامة إتمام",
+            "لإخفاء الكائن طوال مدة العرض",
+            "لحساب درجة الاختبار النهائية",
+            "لتغيير لغة المتصفح"
+        ],
+        "correct": 0,
+        "explain": "تُفعّل حالة Visited تلقائياً عندما ينقر المتعلم على الكائن، مما يساعده على تتبع ما استعرضه."
+    },
+    {
+        "id": 22,
+        "q": "22. ما الفرق بين حالة (Hover) وحالة (Selected) لكائن؟",
+        "options": [
+            "Hover تظهر عند تمرير المؤشر فوق الكائن، بينما Selected تمثل حالة التحديد أو الاختيار النشط للكائن",
+            "Hover تعمل باللمس فقط وSelected تعمل بالصوت فقط",
+            "لا يوجد فرق بينهما مطلقاً",
+            "Selected تحذف الكائن عند النقر"
+        ],
+        "correct": 0,
+        "explain": "Hover مرتبطة بتمرير المؤشر، أما Selected فتعبر عن كون الكائن محدداً أو مختاراً."
+    },
+    {
+        "id": 23,
+        "q": "23. ما فائدة حالة (Disabled) لزر أو عنصر تفاعلي؟",
+        "options": [
+            "تعطيل التفاعل مع الكائن مؤقتاً وإظهاره بمظهر غير نشط حتى يتحقق شرط معين (مثل إتمام قراءة العناصر أو إدخال إجابة)",
+            "تسريع حركة الانتقال بين الشرائح",
+            "تصدير الشريحة إلى ملف صوتي",
+            "إضافة تعليق توضيحي في الكود"
+        ],
+        "correct": 0,
+        "explain": "تمنع حالة Disabled المتعلم من النقر على عنصر قبل استيفاء الشروط المطلوبة أو قبل انتهاء خطوة سابقة."
+    },
+    {
+        "id": 24,
+        "q": "24. كيف يمكن إغلاق طبقة (Layer) والعودة للطبقة الأساسية؟",
+        "options": [
+            "عبر إضافة مشغل (Hide layer: This layer) على زر إغلاق داخل الطبقة أو عبر مشغل إخفاء محدد",
+            "عبر إغلاق برنامج ستوري لاين بالكامل",
+            "عبر حذف الطبقة من لوحة الطبقات",
+            "لا يمكن إغلاق الطبقة بعد إظهارها"
+        ],
+        "correct": 0,
+        "explain": "يُستخدم إجراء Hide layer لإخفاء الطبقة الحالية أو طبقة محددة عند النقر على زر الإغلاق أو المتابعة."
+    },
+    {
+        "id": 25,
+        "q": "25. ما المقصود بالمشغل المرتبط بتغير متغير (When variable changes)؟",
+        "options": [
+            "مشغل يُنفذ تلقائياً بمجرد تغير قيمة متغير محدد لتحديث حالة عنصر أو إظهار طبقة أو تقييم شرط",
+            "مشغل يعمل فقط عند حفظ الملف على القرص",
+            "مشغل يحذف المتغير بعد ثانية واحدة",
+            "مشغل خاص بالصور الثابتة فقط"
+        ],
+        "correct": 0,
+        "explain": "عندما تتغير قيمة متغير، يمكن لمشغل When variable changes الاستجابة فوراً وتحديث الواجهة أو المنطق."
+    },
+    {
+        "id": 26,
+        "q": "26. ما فائدة أداة (Hotspot) النقطة الساخنة في ستوري لاين؟",
+        "options": [
+            "تحديد منطقة نقر تفاعلية غير مرئية أو مرنة فوق صورة أو مخطط أو واجهة لربطها بمشغل دون إضافة شكل تقليدي",
+            "إضافة تأثير إضاءة ساطعة على الخلفية",
+            "قياس سرعة المعالج",
+            "ضغط ملفات الصور"
+        ],
+        "correct": 0,
+        "explain": "تتيح Hotspot إنشاء منطقة نقر تفاعلية فوق أي جزء من الشريحة مثل أجزاء مخطط أو واجهة برنامج."
+    },
+    {
+        "id": 27,
+        "q": "27. متى نستخدم مشغل (Light box slide)؟",
+        "options": [
+            "لعرض شريحة أخرى كنافذة منبثقة مضاءة فوق الشريحة الحالية دون مغادرة مسار التنقل الأساسي ثم إغلاقها للعودة",
+            "لتحويل الشريحة إلى شريحة سؤال إجباري",
+            "لحذف الشرائح الفارغة",
+            "لتصدير المشروع بصيغة SCORM"
+        ],
+        "correct": 0,
+        "explain": "تُظهر Lightbox شريحة داخل نافذة منبثقة فوق الشريحة الحالية وتسمح بالعودة بسهولة بعد إغلاقها."
+    },
+    {
+        "id": 28,
+        "q": "28. ما الفرق بين (Jump to slide) و(Jump to scene) في المشغلات؟",
+        "options": [
+            "Jump to slide ينتقل إلى شريحة محددة، بينما Jump to scene ينتقل إلى بداية مشهد محدد",
+            "Jump to slide يغلق البرنامج وJump to scene يفتح متصفحاً خارجياً",
+            "لا فرق بينهما في الوجهة",
+            "Jump to scene يعمل في المعاينة فقط"
+        ],
+        "correct": 0,
+        "explain": "يحدد Jump to slide شريحة بعينها، بينما يوجه Jump to scene إلى المشهد المستهدف."
+    },
+    {
+        "id": 29,
+        "q": "29. ما فائدة مشغل (Play media / Pause media)؟",
+        "options": [
+            "التحكم في تشغيل أو إيقاف ملف صوتي أو فيديو محدد بناءً على نقر زر أو حدث معين",
+            "تغيير حجم خط النصوص",
+            "حفظ نسخة احتياطية من المشروع",
+            "إضافة شريحة نتيجة"
+        ],
+        "correct": 0,
+        "explain": "يمكن ربط أزرار مخصصة بتشغيل أو إيقاف الصوت أو الفيديو بدلاً من الاعتماد على التحكم التلقائي فقط."
+    },
+    {
+        "id": 30,
+        "q": "30. لماذا يُنصح بتسمية الكائنات والطبقات والمشغلات بأسماء واضحة ومعبرة؟",
+        "options": [
+            "لتسهيل قراءة المنطق التفاعلي وتعديل المشغلات واكتشاف الأخطاء بسرعة في المشاريع المتوسطة والكبيرة",
+            "لأن البرنامج يمنع الأسماء الافتراضية نهائياً",
+            "لتقليل عدد الشرائح تلقائياً",
+            "لزيادة حجم ملف النشر"
+        ],
+        "correct": 0,
+        "explain": "الأسماء الواضحة للكائنات والطبقات والمشغلات تجعل صيانة المشروع ومراجعته أكثر دقة وسرعة."
+    },
+    {
+        "id": 31,
+        "q": "31. ما الذي يحدث إذا كان هناك مشغلان ينفذان إجرائين متعارضين على نفس الكائن في نفس اللحظة؟",
+        "options": [
+            "يغلب الإجراء الذي يُنفذ لاحقاً أو يسبب سلوكاً غير متوقع بحسب ترتيب المشغلات والشروط",
+            "يصلح البرنامج التعارض تلقائياً ويحذف أحدهما",
+            "ينتقل المتعلم إلى الشريحة الأخيرة",
+            "يتم قفل لوحة المفاتيح"
+        ],
+        "correct": 0,
+        "explain": "تعارض المشغلات أو غياب الشروط المناسبة قد يؤدي إلى سلوك غير متوقع، لذا يُنصح بمراجعة الترتيب والشروط والمعاينة."
+    },
+    {
+        "id": 32,
+        "q": "32. ما وظيفة (Motion Paths) المسارات الحركية في ستوري لاين؟",
+        "options": [
+            "تحريك كائن على الشريحة وفق مسار محدد (خطي، قوسي، أو مخصص) استجابة لحدث أو مشغل",
+            "إضافة إطار زخرفي حول الشريحة",
+            "تصدير الأسئلة إلى ملف Excel",
+            "تغيير إعدادات الصوت المحيطي"
+        ],
+        "correct": 0,
+        "explain": "تسمح المسارات الحركية بتحريك العناصر باتجاهات ومسافات محددة عند بدء الخط الزمني أو عند النقر أو تحقق شرط."
+    },
+    {
+        "id": 33,
+        "q": "33. كيف يمكن جعل زر (التالي / Next) لا ينتقل إلا بعد زيارة جميع البطاقات الثلاث في الشريحة؟",
+        "options": [
+            "بربط الانتقال بشرط أن تكون جميع البطاقات في حالة Visited أو بتحقق متغير إتمام يضبطه المتعلم بعد زيارة كل بطاقة",
+            "بإزالة زر التالي من الشريحة تماماً",
+            "بجعل مدة الشريحة ثانية واحدة",
+            "بتغيير لون خلفية الشريحة"
+        ],
+        "correct": 0,
+        "explain": "يمكن ربط الانتقال بشرط (If) يتحقق من حالة Visited للعناصر أو قيمة متغير يتابع إتمام استعراضها."
+    },
+    {
+        "id": 34,
+        "q": "34. ما فائدة مراجعة لوحة المشغلات (Triggers Panel) الخاصة بكائن محدد عند اختياره؟",
+        "options": [
+            "عرض المشغلات المرتبطة بالكائن أو بالشريحة مباشرة لإضافتها أو تعديلها أو إعادة ترتيبها أو حذفها",
+            "تعديل ألوان الخطوط في كامل نظام التشغيل",
+            "ضغط الصور تلقائياً",
+            "إنشاء حساب طالب جديد"
+        ],
+        "correct": 0,
+        "explain": "تعرض لوحة المشغلات المشغلات بوضوح وتتيح تعديل الفعل أو الهدف أو الحدث أو الشروط بسهولة."
+    },
+    {
+        "id": 35,
+        "q": "35. متى يكون استخدام (Layer) أفضل من إنشاء شريحة جديدة مستقلة؟",
+        "options": [
+            "عندما يمثل المحتوى إضافة أو توضيحاً أو تغذية راجعة ضمن سياق الشريحة الحالية دون تغيير مسار التقدم الرئيسي",
+            "عندما يكون المحتوى فصلاً دراسياً كاملاً باختبار مستقل",
+            "عندما نريد تغيير عنوان الفصل في الفهرس الرئيسي",
+            "عندما نريد إنهاء المقرر بالكامل"
+        ],
+        "correct": 0,
+        "explain": "الطبقات مثالية للنوافذ المنبثقة والتلميحات والتفاصيل السياقية داخل نفس الشريحة."
+    },
+    {
+        "id": 36,
+        "q": "36. ما أنواع المتغيرات (Variables) الأساسية الثلاثة في ستوري لاين؟",
+        "options": [
+            "True/False (منطقي)، Text (نصي)، وNumber (رقمي)",
+            "Audio، Video، وImage",
+            "Scene، Layer، وState",
+            "SCORM، AICC، وPDF"
+        ],
+        "correct": 0,
+        "explain": "يوفر ستوري لاين ثلاثة أنواع للمتغيرات: True/False، Text، وNumber."
+    },
+    {
+        "id": 37,
+        "q": "37. متى يكون استخدام المتغير الرقمي (Number) مثالياً؟",
+        "options": [
+            "لحساب عدد المحاولات أو عدّ العناصر التي زارها المتعلم أو جمع نقاط تفاعلية",
+            "لتخزين اسم المتعلم فقط",
+            "لتمثيل حالة صواب/خطأ ثنائية فقط",
+            "لتحديد لون الخط"
+        ],
+        "correct": 0,
+        "explain": "تناسب المتغيرات الرقمية (Number) العدّ والجمع والطرح والمقارنات العددية مثل (<= أو >= أو ==)."
+    },
+    {
+        "id": 38,
+        "q": "38. كيف نعرض قيمة متغير داخل مربع نص على الشريحة؟",
+        "options": [
+            "بكتابة اسم المتغير محاطاً بعلامتي النسبة المئوية مثل %VariableName%",
+            "بكتابة اسم المتغير داخل أقواس مربعة [VariableName]",
+            "بإدراج صورة للمتغير",
+            "لا يمكن عرض قيمة المتغير داخل مربع نص"
+        ],
+        "correct": 0,
+        "explain": "يستبدل ستوري لاين الصيغة %VariableName% بقيمة المتغير الحالية أثناء المعاينة والنشر."
+    },
+    {
+        "id": 39,
+        "q": "39. ما وظيفة الشرط (Condition) داخل المشغل (Trigger)؟",
+        "options": [
+            "تقييد تنفيذ المشغل بحيث لا يعمل إلا إذا تحقق شرط محدد على متغير أو حالة كائن",
+            "تغيير نوع خط النص داخل المتغير",
+            "حذف الشرائح السابقة من المشروع",
+            "إيقاف تشغيل الخط الزمني"
+        ],
+        "correct": 0,
+        "explain": "تعمل الشروط (If / And / Or) كضوابط منطقية تحدد متى يُنفذ المشغل فعله."
+    },
+    {
+        "id": 40,
+        "q": "40. ما الفرق بين ربط شروط متعددة بـ (All / AND) وربطها بـ (Any / OR)؟",
+        "options": [
+            "(All) تتطلب تحقق جميع الشروط معاً، بينما (Any) تكتفي بتحقق شرط واحد على الأقل من الشروط",
+            "(Any) تتطلب تحقق عشرة شروط و(All) تكتفي بشرط واحد",
+            "لا فرق بينهما في التنفيذ",
+            "(All) تعمل مع المتغيرات النصية فقط"
+        ],
+        "correct": 0,
+        "explain": "All تعني تحقق كافة الشروط مجتمعة، أما Any فتعني تحقق أي شرط واحد منها على الأقل."
+    },
+    {
+        "id": 41,
+        "q": "41. ما المقصود بالمتغيرات المدمجة (Built-in Variables) في ستوري لاين؟",
+        "options": [
+            "متغيرات ينشئها البرنامج تلقائياً لتتبع بيانات جاهزة مثل درجة الاختبار، أو رقم الشريحة، أو زمن الشريحة، أو حالة الإرسال",
+            "متغيرات يكتبها المتعلم في لوحة المفاتيح",
+            "متغيرات خاصة بتنسيق الجداول فقط",
+            "متغيرات تُحذف عند النشر"
+        ],
+        "correct": 0,
+        "explain": "يوفر ستوري لاين متغيرات مدمجة جاهزة للاستخدام في الشروط والعرض دون الحاجة لإنشائها يدوياً."
+    },
+    {
+        "id": 42,
+        "q": "42. إذا أردنا أخذ اسم المتعلم في بداية المقرر وترحيبه به في الشرائح اللاحقة، فما النوع الأنسب للمتغير؟",
+        "options": [
+            "متغير نصي (Text) يُربط بمربع إدخال نصي (Text Entry) ثم يُعرض بصيغة %Name%",
+            "متغير منطقي (True/False) فقط",
+            "نقطة إشارة (Cue Point)",
+            "تأثير حركة دخول"
+        ],
+        "correct": 0,
+        "explain": "يخزن متغير Text ما يكتبه المتعلم في حقل الإدخال ليُعاد عرضه لاحقاً في الشرائح."
+    },
+    {
+        "id": 43,
+        "q": "43. إذا كان لدينا متغير رقمي باسم (ViewedTopics) يبدأ من 0 ويزداد بمقدار 1 عند زيارة كل موضوع، فما الشرط لفتح زر المتابعة بعد 4 مواضيع؟",
+        "options": [
+            "عندما تكون قيمة المتغير ViewedTopics أكبر من أو تساوي 4 (Greater than or equal to 4)",
+            "عندما تكون قيمة المتغير نصاً فارغاً",
+            "عندما يغلق المتعلم المتصفح",
+            "عندما تصبح قيمة المتغير سالبة دائماً"
+        ],
+        "correct": 0,
+        "explain": "مقارنة قيمة المتغير الرقمي بالشرط >= 4 تتيح إتاحة الزر أو الانتقال عند استكمال المواضيع الأربعة."
+    },
+    {
+        "id": 44,
+        "q": "44. ما الذي يحدث عند استخدام إجراء (Set variable) مقارنة بإجراء (Add) على متغير رقمي؟",
+        "options": [
+            "Set يضبط المتغير إلى قيمة محددة مباشرة، بينما Add يضيف قيمة رقمية إلى القيمة الحالية للمتغير",
+            "Add يحذف المتغير وSet يكرر الشريحة",
+            "كلاهما يحذف القيمة السابقة دائماً",
+            "Set يعمل مع الأرقام السالبة فقط"
+        ],
+        "correct": 0,
+        "explain": "Set يعيّن قيمة محددة مباشرة، بينما Add يجمع قيمة جديدة على القيمة القائمة."
+    },
+    {
+        "id": 45,
+        "q": "45. ما فائدة متغير (True/False) باسم (QuizPassed) مثلاً؟",
+        "options": [
+            "تخزين حالة نجاح أو اجتياز نشاط معين لاستخدامها لاحقاً في شروط فتح أقسام أو عرض رسائل مخصصة",
+            "تحديد حجم خط العناوين",
+            "إضافة تأثير صوتي عند النقر",
+            "تصدير ملفات الفيديو"
+        ],
+        "correct": 0,
+        "explain": "متغيرات True/False واضحة ومباشرة لتمثيل الحالات الثنائية مثل الإتمام أو النجاح أو الفتح."
+    },
+    {
+        "id": 46,
+        "q": "46. كيف يمكن إعادة تصفير عدّاد نقاط مخصص (ScoreVar) عند إعادة المحاولة؟",
+        "options": [
+            "بإضافة مشغل يضبط قيمة المتغير (Adjust variable: Set ScoreVar to value 0) عند النقر على زر إعادة المحاولة",
+            "بحذف المتغير من لوحة المتغيرات",
+            "بتغيير لون الخط إلى الأحمر",
+            "بإغلاق نافذة المعاينة"
+        ],
+        "correct": 0,
+        "explain": "ضبط المتغير على القيمة 0 عند إعادة المحاولة يعيد العداد إلى نقطة البداية بدقة."
+    },
+    {
+        "id": 47,
+        "q": "47. ما أثر ترتيب الشروط والمشغلات عند وجود شرط (If) متبوع بمشغل آخر؟",
+        "options": [
+            "يُقيّم الشرط لحظة تنفيذ المشغل، وإذا لم يتحقق لا يُنفذ ذلك المشغل بينما تستمر المشغلات اللاحقة وفق ترتيبها",
+            "يتوقف البرنامج عن تنفيذ أي مشغل آخر في المشروع",
+            "يتم حذف الشريحة الحالية",
+            "يتحول المتغير إلى نص ثابت"
+        ],
+        "correct": 0,
+        "explain": "يُنفذ كل مشغل عندما يحين دوره إذا تحققت شروطه، وتستمر بقية المشغلات حسب ترتيبها."
+    },
+    {
+        "id": 48,
+        "q": "48. متى نحتاج إلى مراجعة قيمة المتغير في لوحة المتغيرات (Variables Panel)؟",
+        "options": [
+            "للتأكد من صحة نوع المتغير، واسمه، وقيمته الابتدائية (Initial Value)، وأماكن استخدامه في المشروع",
+            "لتغيير دقة الشاشة في ويندوز",
+            "لتصدير ملف صوتي خارجي",
+            "لإضافة خطوط عربية جديدة"
+        ],
+        "correct": 0,
+        "explain": "تتيح لوحة المتغيرات مراجعة جميع المتغيرات وضبط قيمها الابتدائية ومعرفة ارتباطاتها."
+    },
+    {
+        "id": 49,
+        "q": "49. لماذا يُنصح بتجنب المسافات أو الرموز المعقدة في أسماء المتغيرات؟",
+        "options": [
+            "للحفاظ على وضوح الأسماء وسهولة قراءتها داخل الشروط والصيغ مثل %VariableName% وتقليل أخطاء الكتابة",
+            "لأن البرنامج يرفض أي اسم يحتوي على حرف كبير",
+            "لأن المتغيرات لا تعمل إلا بالأرقام",
+            "لأن المسافات تحذف قيمة المتغير تلقائياً"
+        ],
+        "correct": 0,
+        "explain": "تسمية المتغيرات بوضوح ودقة دون تعقيد يسهل تتبعها داخل لوحة المشغلات والشروط."
+    },
+    {
+        "id": 50,
+        "q": "50. ما الفرق بين درجة سؤال تقييمي مدمج (Graded Question) ومتغير نقاط مخصص أنشأه المصمم؟",
+        "options": [
+            "السؤال التقييمي المدمج يرتبط بنظام درجات ستوري لاين وشريحة النتيجة وLMS، بينما المتغير المخصص يتابع حساباً أو عدّاً يصممه المؤلف لأغراض تفاعلية أو شروط",
+            "المتغير المخصص يرسل الدرجة إلى LMS تلقائياً دون شريحة نتيجة",
+            "السؤال المدمج لا يقبل التغذية الراجعة",
+            "لا يوجد أي فرق بينهما"
+        ],
+        "correct": 0,
+        "explain": "الأسئلة المدمجة وشريحة النتيجة تتكامل مع نظام الدرجات والتتبع، بينما المتغيرات المخصصة تخدم المنطق والشروط والحسابات الداخلية للمصمم."
+    },
+    {
+        "id": 51,
+        "q": "51. إذا كان لدينا متغير (AttemptCount) يبدأ بقيمة 0، ويزيد بمقدار 1 عند كل محاولة، فما قيمة (AttemptCount) بعد 3 محاولات؟",
+        "options": [
+            "3",
+            "0",
+            "1",
+            "لا يمكن معرفة القيمة"
+        ],
+        "correct": 0,
+        "explain": "بما أنه يبدأ من 0 ويزيد بمقدار 1 في كل محاولة، فبعد 3 محاولات تصبح قيمته 3."
+    },
+    {
+        "id": 52,
+        "q": "52. ما فائدة اختبار المتغيرات والشروط في وضع المعاينة (Preview) خطوة بخطوة؟",
+        "options": [
+            "اكتشاف أي شرط لم يتحقق أو متغير لم يُحدّث بالترتيب الصحيح قبل نشر المقرر",
+            "تغيير حجم الخط تلقائياً",
+            "حذف الشرائح غير الضرورية",
+            "إضافة موسيقى تصويرية"
+        ],
+        "correct": 0,
+        "explain": "الاختبار المبكر في Preview يكشف الأخطاء المنطقية في الشروط والمتغيرات قبل النشر."
+    },
+    {
+        "id": 53,
+        "q": "53. إذا أردنا إظهار طبقة (PassedLayer) إذا كانت الدرجة >= 70 وإلا إظهار طبقة (TryAgainLayer)، فكيف نصمم ذلك؟",
+        "options": [
+            "بمشغل إظهار PassedLayer بشرط الدرجة >= 70، ومشغل إظهار TryAgainLayer بشرط الدرجة < 70",
+            "بحذف إحدى الطبقتين",
+            "بجعل الطبقتين ظاهرتين في آنٍ واحد دائماً",
+            "بإلغاء جميع المشغلات"
+        ],
+        "correct": 0,
+        "explain": "تحديد شروط متكاملة وواضحة لكل طبقة يضمن ظهور الطبقة المناسبة حسب نتيجة المتعلم."
+    },
+    {
+        "id": 54,
+        "q": "54. ما الذي يحدث إذا غيّرنا اسم متغير من لوحة المتغيرات بعد استخدامه في مشغلات أو نصوص؟",
+        "options": [
+            "يحدّث ستوري لاين الإشارات المرتبطة به تلقائياً داخل المشروع، ومع ذلك يُنصح بمراجعة المعاينة للتأكد من سلامة الربط",
+            "تتعطل جميع شرائح المشروع فوراً",
+            "يتم حذف جميع المشغلات المرتبطة به",
+            "تتحول الشرائح إلى صور ثابتة"
+        ],
+        "correct": 0,
+        "explain": "يُحدّث البرنامج مراجع المتغير داخل المشروع، ويُستحسن التحقق بالمعاينة بعد التعديل."
+    },
+    {
+        "id": 55,
+        "q": "55. لماذا يُعد استخدام المتغيرات والشروط خطوة مهمة في بناء السيناريوهات المتفرعة (Branching Scenarios)؟",
+        "options": [
+            "لأنه يتيح تخصيص المسارات والتغذية الراجعة والنتائج بناءً على اختيارات المتعلم وأدائه السابق",
+            "لأنه يلغي الحاجة إلى تصميم الشرائح",
+            "لأنه يضغط حجم ملف الفيديو",
+            "لأنه يطبع الشرائح ورقياً"
+        ],
+        "correct": 0,
+        "explain": "تساعد المتغيرات والشروط في جعل السيناريوهات التفاعلية تستجيب لقرارات المتعلم وتقوده لمسارات مناسبة."
+    },
+    {
+        "id": 56,
+        "q": "56. أيٌّ مما يلي يُعد من قوالب الأسئلة الجاهزة (Graded Questions) في ستوري لاين؟",
+        "options": [
+            "Multiple Choice، True/False، Multiple Response، Drag and Drop، وFill in the Blank",
+            "Timeline، Cue Point، وPlayer",
+            "Publish، Web، وZip",
+            "Zoom، Crop، وAlign"
+        ],
+        "correct": 0,
+        "explain": "يضم ستوري لاين قوالب أسئلة تقييمية متعددة مثل الاختيار من متعدد، والصح والخطأ، والاختيار المتعدد الإجابات، والسحب والإفلات، وإكمال الفراغ."
+    },
+    {
+        "id": 57,
+        "q": "57. ما وظيفة (Result Slide) شريحة النتيجة في اختبارات ستوري لاين؟",
+        "options": [
+            "احتساب وعرض درجة المتعلم ونسبته المئوية وحالة النجاح أو الرسوب وإرسالها لنظام LMS عند النشر",
+            "إنشاء صفحة غلاف للمشروع فقط",
+            "تحرير ملفات الصوت الخارجية",
+            "إخفاء الأسئلة من العرض"
+        ],
+        "correct": 0,
+        "explain": "تقوم شريحة النتيجة بتجميع درجات الأسئلة المحددة وحساب النتيجة وإرسالها لمنصة إدارة التعلم وفق إعدادات التتبع."
+    },
+    {
+        "id": 58,
+        "q": "58. ما الفرق بين أسئلة (Form View) وأسئلة (Freeform) في ستوري لاين؟",
+        "options": [
+            "Form View تعتمد على قوالب أسئلة جاهزة ومنظمة، بينما Freeform تحوّل عناصر مصممة على الشريحة إلى تفاعل أو سؤال تقييمي",
+            "Form View لا تقبل التغذية الراجعة وFreeform لا تحتسب الدرجات مطلقاً",
+            "Freeform متاحة للأسئلة المقالية فقط",
+            "لا فرق بينهما في طريقة الإعداد"
+        ],
+        "correct": 0,
+        "explain": "توفر Form View قوالب جاهزة سريعة، بينما تمنح Freeform حرية تصميم عناصر بصرية ثم تحويلها إلى سؤال تفاعلي."
+    },
+    {
+        "id": 59,
+        "q": "59. ما المقصود بـ (Question Bank) بنك الأسئلة في ستوري لاين؟",
+        "options": [
+            "مجموعة منظمة من الأسئلة يمكن سحب أسئلة منها عشوائياً أو بترتيب محدد لتنويع الاختبارات",
+            "مجلد لحفظ ملفات الصور على سطح المكتب",
+            "أداة لتغيير ألوان المشغّل (Player)",
+            "قائمة بالمتغيرات النصية فقط"
+        ],
+        "correct": 0,
+        "explain": "تتيح بنوك الأسئلة تنظيم الأسئلة وتقديم اختبارات متنوعة أو عشوائية للمتعلمين."
+    },
+    {
+        "id": 60,
+        "q": "60. ما فائدة خيار (Shuffle) خلط الخيارات في أسئلة الاختيار من متعدد؟",
+        "options": [
+            "تقليل احتمالية حفظ ترتيب الخيارات مكانياً وزيادة موضوعية التقييم وتنوع العرض",
+            "حذف الإجابة الصحيحة من السؤال",
+            "زيادة مدة الخط الزمني إلى ساعة",
+            "تحويل السؤال إلى طبقة مخفية"
+        ],
+        "correct": 0,
+        "explain": "خلط الخيارات يحد من الاعتماد على موضع الإجابة ويزيد من دقة القياس."
+    },
+    {
+        "id": 61,
+        "q": "61. ما المقصود بالتغذية الراجعة (Feedback) في أسئلة ستوري لاين؟",
+        "options": [
+            "رسالة أو طبقة توضيحية تظهر للمتعلم بعد الإجابة لتوضيح صواب إجابته أو سبب خطئها وتوجيهه",
+            "أداة لضغط ملفات الصوت",
+            "إعداد لحجم الشاشة",
+            "زر لإغلاق المتصفح"
+        ],
+        "correct": 0,
+        "explain": "تعد التغذية الراجعة الفورية عنصراً تعليمياً مهماً لتصحيح المفاهيم وتعزيز التعلم."
+    },
+    {
+        "id": 62,
+        "q": "62. ما الفرق بين التغذية الراجعة (By question) و(By choice) في الأسئلة؟",
+        "options": [
+            "By question تقدم تغذية راجعة عامة للصواب أو الخطأ للسؤال ككل، بينما By choice تتيح تخصيص تغذية راجعة لكل خيار على حدة",
+            "By choice لا تعمل مع الاختيار من متعدد",
+            "By question تحذف الدرجة تلقائياً",
+            "لا فرق بينهما مطلقاً"
+        ],
+        "correct": 0,
+        "explain": "By choice تمنح تغذية راجعة مخصصة لكل بديل لمعالجة أخطاء شائعة محددة لدى المتعلم."
+    },
+    {
+        "id": 63,
+        "q": "63. ما فائدة تحديد عدد المحاولات (Attempts) في سؤال تفاعلي؟",
+        "options": [
+            "السماح للمتعلم بإعادة المحاولة عند الخطأ قبل إظهار التغذية الراجعة النهائية أو الانتقال",
+            "حذف السؤال من شريحة النتيجة",
+            "تغيير حجم الخط في كامل المشروع",
+            "إيقاف تشغيل الصوت في الشريحة"
+        ],
+        "correct": 0,
+        "explain": "تمنح المحاولات المتعددة المتعلم فرصة للتفكير والتصحيح الذاتي قبل إظهار النتيجة النهائية للسؤال."
+    },
+    {
+        "id": 64,
+        "q": "64. ما وظيفة زر (Submit) في شرائح الأسئلة التقييمية؟",
+        "options": [
+            "إرسال إجابة المتعلم ليقوم ستوري لاين بتقييمها وعرض التغذية الراجعة واحتساب درجتها",
+            "حفظ المشروع كملف نصي",
+            "إضافة مشهد جديد",
+            "تكبير الخط الزمني"
+        ],
+        "correct": 0,
+        "explain": "يُفعّل زر Submit عملية التحقق من إجابة المتعلم وتطبيق قواعد التقييم والتغذية الراجعة."
+    },
+    {
+        "id": 65,
+        "q": "65. ما المقصود بـ (Survey Questions) أسئلة الاستبيان مقارنة بـ (Graded Questions)؟",
+        "options": [
+            "أسئلة الاستبيان لجمع الآراء والانطباعات دون درجة نجاح/رسوب، بينما الأسئلة التقييمية تُحتسب درجتها ضمن النتيجة",
+            "أسئلة الاستبيان تُخصم من درجة الطالب تلقائياً",
+            "الأسئلة التقييمية لا تظهر في الاختبارات",
+            "لا يوجد فرق بينهما في الهدف"
+        ],
+        "correct": 0,
+        "explain": "تُستخدم أسئلة الاستبيان لقياس الآراء والتفضيلات دون احتساب درجة تقييمية، بينما تُقيّم Graded Questions أداء المتعلم."
+    },
+    {
+        "id": 66,
+        "q": "66. ما فائدة تسجيل الشاشة (Screen Recording) في ستوري لاين؟",
+        "options": [
+            "شرح خطوات العمل على برنامج أو موقع وتوليد شرائح تفاعلية تلقائياً بنمط عرض أو محاكاة أو اختبار",
+            "إنشاء رسوم ثلاثية الأبعاد فقط",
+            "تصميم قواعد بيانات SQL",
+            "إدارة صلاحيات المستخدمين في الخادم"
+        ],
+        "correct": 0,
+        "explain": "يتيح تسجيل الشاشة إنتاج شروحات خطوة بخطوة مع إمكانية تحويلها إلى وضع العرض أو المحاكاة التدريبية أو الاختباري."
+    },
+    {
+        "id": 67,
+        "q": "67. ما الفرق بين أنماط تسجيل الشاشة (View Mode، Try Mode، وTest Mode)؟",
+        "options": [
+            "View Mode للعرض التوضيحي، Try Mode للتدريب التفاعلي بتوجيه وتلميحات، وTest Mode لاختبار تطبيق المتعلم دون تلميحات مساعدة",
+            "جميعها تعرض فيديو صامتاً دون أي تفاعل",
+            "Test Mode يحذف الخطوات المسجلة",
+            "Try Mode مخصص للنشر على الويب فقط"
+        ],
+        "correct": 0,
+        "explain": "تتدرج هذه الأنماط من المشاهدة التوضيحية إلى التدريب الموجه ثم الاختبار العملي."
+    },
+    {
+        "id": 68,
+        "q": "68. كيف يمكن تعديل مربعات التسمية أو التلميحات الناتجة عن تسجيل الشاشة؟",
+        "options": [
+            "عبر تحرير النصوص والخطوط ومواضع المربعات والتوقيت على الشرائح المولّدة أو على الخط الزمني",
+            "لا يمكن تعديلها بعد التسجيل مطلقاً",
+            "عبر حذف شريحة النتيجة",
+            "عبر تغيير اسم ملف ويندوز"
+        ],
+        "correct": 0,
+        "explain": "يمكن للمصمم تعديل نصوص التوجيه ومواضعها وتوقيتها بسهولة بعد توليد الشرائح من تسجيل الشاشة."
+    },
+    {
+        "id": 69,
+        "q": "69. ما الذي يجب مراعاته عند ضبط نسبة النجاح (Passing Score) في شريحة النتيجة؟",
+        "options": [
+            "تحديد نسبة مئوية واضحة ومنطقية تتناسب مع مستوى الاختبار وأهدافه التعليمية",
+            "جعل النسبة دائماً 0% أو 100% دون اعتبار للأهداف",
+            "إخفاء شريحة النتيجة عن المصمم",
+            "حذف الأسئلة من البنك"
+        ],
+        "correct": 0,
+        "explain": "تحديد حد النجاح بدقة يضمن عدالة التقييم وتوافق النتيجة مع معايير المقرر."
+    },
+    {
+        "id": 70,
+        "q": "70. ما فائدة زر (Retry Quiz) في شريحة النتيجة؟",
+        "options": [
+            "إتاحة إعادة محاولة الاختبار للمتعلم وتصفير درجات المحاولة السابقة وفق إعدادات المحاولات المسموحة",
+            "إغلاق متصفح المتعلم فوراً",
+            "حذف المقرر من منصة LMS",
+            "تحويل الاختبار إلى فيديو"
+        ],
+        "correct": 0,
+        "explain": "يمكّن زر إعادة الاختبار المتعلم من المحاولة مرة أخرى وتحديث درجته حسب القواعد المحددة."
+    },
+    {
+        "id": 71,
+        "q": "71. متى نستخدم (Drag and Drop) السحب والإفلات كنشاط أو سؤال تفاعلي؟",
+        "options": [
+            "عندما نريد من المتعلم تصنيف عناصر أو ترتيب خطوات أو مطابقة مفاهيم بمواقعها المناسبة بصرياً",
+            "عندما نريد قراءة نص طويل فقط دون تفاعل",
+            "عندما نريد تغيير لغة المشغّل",
+            "عندما نريد تصدير ملف PDF"
+        ],
+        "correct": 0,
+        "explain": "تُعد أنشطة السحب والإفلات مناسبة للتصنيف والمطابقة وتحديد المواقع بشكل عملي وتفاعلي."
+    },
+    {
+        "id": 72,
+        "q": "72. ما أهمية وضوح نص السؤال وصياغة البدائل في اختبارات ستوري لاين؟",
+        "options": [
+            "تجنب الغموض اللغوي وضمان قياس الهدف التعليمي بدقة دون إرباك المتعلم بصياغات ملتبسة",
+            "زيادة عدد الكلمات في كل خيار",
+            "إخفاء السؤال عن المتعلم",
+            "تقليل عدد الشرائح إلى شريحة واحدة"
+        ],
+        "correct": 0,
+        "explain": "الصياغة الدقيقة للسؤال والبدائل تجعل الاختبار أكثر صدقاً وموضوعية في قياس التحصيل."
+    },
+    {
+        "id": 73,
+        "q": "73. ماذا يحدث إذا لم يُربط السؤال التقييمي بشريحة النتيجة المحددة للتقييم؟",
+        "options": [
+            "لن يُحتسب ذلك السؤال ضمن مجموع درجات تلك الشريحة للنتيجة",
+            "سيتوقف البرنامج عن تشغيل الصوت",
+            "سيتم حذف جميع الشرائح الأخرى",
+            "سيتحول السؤال إلى سؤال استبيان تلقائياً"
+        ],
+        "correct": 0,
+        "explain": "يجب تضمين الأسئلة المطلوبة في شريحة النتيجة حتى تُحتسب ضمن درجتها وتقريرها."
+    },
+    {
+        "id": 74,
+        "q": "74. ما فائدة مراجعة إجابات المتعلم (Review Quiz) بعد انتهاء الاختبار؟",
+        "options": [
+            "تمكين المتعلم من استعراض أسئلته وملاحظة الصواب والخطأ والتغذية الراجعة لتعزيز الفهم بعد المحاولة",
+            "حذف سجل الطالب من قاعدة البيانات",
+            "تغيير حجم الشريحة تلقائياً",
+            "إضافة مشهد جديد"
+        ],
+        "correct": 0,
+        "explain": "تساعد مراجعة الاختبار المتعلم على الوقوف على نقاط القوة والأخطاء وتصحيحها."
+    },
+    {
+        "id": 75,
+        "q": "75. ما الذي ينبغي التأكد منه عند إضافة مؤثرات صوتية أو بصرية في شرائح الأسئلة؟",
+        "options": [
+            "عدم إزعاج المتعلم أو تشتيت انتباهه أثناء التفكير، وتوافقها مع سياق التغذية الراجعة",
+            "تشغيل عدة أصوات متداخلة في آنٍ واحد",
+            "جعل مدة الصوت أطول من مدة بقاء المتعلم في الشريحة دون مبرر",
+            "إخفاء أزرار الإجابة"
+        ],
+        "correct": 0,
+        "explain": "ينبغي أن تدعم المؤثرات الصوتية والبصرية وضوح التفاعل دون تشتيت أو إرهاق سمعي وبصري."
+    },
+    {
+        "id": 76,
+        "q": "76. ما المقصود بـ (Player) في ستوري لاين؟",
+        "options": [
+            "الإطار الخارجي للمقرر الذي يضم شريط التنقل، والفهرس (Menu)، والمصادر (Resources)، والملاحظات (Notes)، وأزرار التحكم",
+            "مجلد حفظ الصور على القرص الصلب",
+            "أداة قص النصوص فقط",
+            "برنامج خارجي منفصل عن ستوري لاين"
+        ],
+        "correct": 0,
+        "explain": "يمثل المشغّل (Player) واجهة الإطار المحيط بالشرائح ويتحكم في القوائم والتنقل والمصادر والملاحظات والمظهر."
+    },
+    {
+        "id": 77,
+        "q": "77. أي معيار يُنصح به غالباً عند رفع مقرر ستوري لاين على منصة Moodle لتتبع الإتمام والدرجة؟",
+        "options": [
+            "نشر حزمة LMS بصيغة SCORM 1.2 أو SCORM 2004 ثم رفع ملف ZIP داخل نشاط SCORM في Moodle",
+            "رفع ملف المشروع المفتوح (.story) كملف نصي فقط",
+            "حذف جميع الشرائح قبل الرفع",
+            "رفع صورة واحدة فقط"
+        ],
+        "correct": 0,
+        "explain": "تُصدّر حزمة LMS كملف مضغوط (ZIP) متوافق مع SCORM ليتمكن Moodle من تتبع المحاولات والدرجات وحالة الإتمام."
+    },
+    {
+        "id": 78,
+        "q": "78. ما الفرق بين نشر المشروع بصيغة (Web) ونشره بصيغة (LMS)؟",
+        "options": [
+            "نشر Web مناسب للعرض المباشر عبر الويب دون تتبع درجات LMS، بينما نشر LMS يضيف حزم ومعايير التتبع (مثل SCORM أو xAPI) للتواصل مع نظام إدارة التعلم",
+            "نشر LMS لا يعمل في المتصفح مطلقاً",
+            "نشر Web يحذف جميع المشغلات من المشروع",
+            "لا فرق بينهما في الملفات الناتجة"
+        ],
+        "correct": 0,
+        "explain": "نشر LMS يضم ملفات ومعايير الاتصال بنظام إدارة التعلم لتسجيل الإتمام والدرجات والتقارير."
+    },
+    {
+        "id": 79,
+        "q": "79. ما المقصود بمعيار (xAPI / Tin Can) في النشر الإلكتروني؟",
+        "options": [
+            "معيار حديث لتتبع أنشطة التعلم وتجارب المتعلم وتسجيل بيانات تفاعلية ثرية سواء داخل LMS أو عبر سجل تعليمي LRS",
+            "صيغة ضغط صور ثابتة",
+            "أداة لتغيير لون خلفية الشرائح",
+            "نوع من أنواع الخطوط العربية"
+        ],
+        "correct": 0,
+        "explain": "يوفر xAPI مرونة أوسع في تتبع الأنشطة والخبرات التعليمية وتسجيل بيانات التفاعل."
+    },
+    {
+        "id": 80,
+        "q": "80. ما فائدة تبويب (Resources) في إعدادات المشغّل (Player)؟",
+        "options": [
+            "إتاحة ملفات مساعدة أو مراجع أو روابط إثرائية للمتعلم أثناء تصفح المقرر بسهولة",
+            "حذف شرائح المشروع عند النشر",
+            "تغيير نوع المتغير إلى Number",
+            "إيقاف تشغيل الصوت"
+        ],
+        "correct": 0,
+        "explain": "يمكن عبر Resources إرفاق ملفات أو روابط داعمة يطلع عليها المتعلم دون مغادرة المقرر."
+    },
+    {
+        "id": 81,
+        "q": "81. ما فائدة تبويب (Notes) في إعدادات المشغّل (Player)؟",
+        "options": [
+            "عرض نص مرافق أو تفريغ صوتي أو ملاحظات شرحية للمتعلم بجانب الشريحة عند تفعيلها",
+            "تصدير المشروع إلى ملف فيديو فقط",
+            "تغيير إعدادات الشبكة",
+            "حذف الطبقات من الشرائح"
+        ],
+        "correct": 0,
+        "explain": "تساعد Notes في إتاحة نص داعم أو شرح مكتوب موازٍ لمحتوى الشريحة."
+    },
+    {
+        "id": 82,
+        "q": "82. كيف نتحكم في ظهور أو إخفاء أزرار (Prev / Next / Submit) في شريحة معينة؟",
+        "options": [
+            "عبر إعدادات الشريحة (Slide Properties) أو عبر المشغلات لتخصيص أزرار التنقل أو الإرسال حسب حاجة الشريحة",
+            "عبر حذف الشريحة من المشهد",
+            "عبر تغيير اسم ملف .story",
+            "لا يمكن تخصيص أزرار الشريحة"
+        ],
+        "correct": 0,
+        "explain": "تتيح Slide Properties تحديد العناصر والأزرار المفعّلة في كل شريحة على حدة."
+    },
+    {
+        "id": 83,
+        "q": "83. ما أهمية اختبار الحزمة المنشورة (ZIP) بعد رفعها على منصة LMS أو استضافتها؟",
+        "options": [
+            "التأكد من عمل الروابط والوسائط والمشغلات والأسئلة وتسجيل الدرجة وحالة الإتمام بدقة في البيئة الفعلية",
+            "لأن الملف لا يُحفظ إلا بعد الرفع",
+            "لتغيير لغة واجهة ستوري لاين",
+            "لتقليل عدد الأسئلة تلقائياً"
+        ],
+        "correct": 0,
+        "explain": "اختبار الحزمة على بيئة التشغيل الفعلية يضمن خلوها من مشاكل المسارات أو التتبع أو العرض."
+    },
+    {
+        "id": 84,
+        "q": "84. ما المقصود بـ (Story Size) حجم الشريحة في ستوري لاين؟",
+        "options": [
+            "الأبعاد الأساسية لشريحة المشروع (مثل 16:9 أو 4:3 بالبكسل) التي تُبنى عليها جميع العناصر وتُضبط وفقها النسب",
+            "حجم الملف المضغوط ZIP بالميجابايت",
+            "عدد المشاهد في المشروع",
+            "سرعة حركة الانتقال بين الشرائح"
+        ],
+        "correct": 0,
+        "explain": "تحدد Story Size أبعاد الشريحة بالبكسل ونسبة العرض إلى الارتفاع منذ بداية تصميم المشروع."
+    },
+    {
+        "id": 85,
+        "q": "85. لماذا يُنصح بتحديد حجم الشريحة (Story Size) وتوحيد الهوية البصرية قبل البدء ببناء عشرات الشرائح؟",
+        "options": [
+            "لتجنب إعادة ضبط مواضع وأحجام العناصر والخطوط والخلفيات لاحقاً وتوفير جهد كبير في التعديل",
+            "لأن البرنامج يمنع تغيير الحجم بعد إضافة شريحة واحدة",
+            "لأن ذلك يلغي الحاجة إلى المشغلات",
+            "لأن ذلك يحول المشروع إلى ملف صوتي"
+        ],
+        "correct": 0,
+        "explain": "البدء بأبعاد واضحة وتصميم متسق يوفر وقتاً وجهداً كبيراً ويمنع تشوّه التنسيق لاحقاً."
+    },
+    {
+        "id": 86,
+        "q": "86. ما فائدة المعاينة (Preview) في ستوري لاين: معاينة الشريحة الحالية (This Slide) مقابل معاينة المشهد أو المشروع (This Scene / Entire Project)؟",
+        "options": [
+            "معاينة الشريحة تختبر شريحة واحدة بسرعة، بينما معاينة المشهد أو المشروع تختبر التسلسل والانتقالات والمتغيرات عبر عدة شرائح",
+            "معاينة الشريحة تحذف باقي الشرائح",
+            "معاينة المشروع تنشر الملف على الإنترنت تلقائياً",
+            "لا فرق بينهما في السرعة أو النطاق"
+        ],
+        "correct": 0,
+        "explain": "اختيار نطاق المعاينة المناسب يسرّع الفحص أثناء العمل ويكشف أخطاء الربط بين الشرائح والمشاهد."
+    },
+    {
+        "id": 87,
+        "q": "87. ما المقصود بـ (Player Properties) المظهر أو الألوان والخطوط في ستوري لاين؟",
+        "options": [
+            "تخصيص ألوان إطار المشغّل وخطوطه وأزراره بما يتناغم مع هوية المقرر وراحة عين المتعلم",
+            "تغيير اسم الطالب في قاعدة بيانات LMS",
+            "إضافة شريحة سؤال تلقائية",
+            "حذف ملفات الصوت من الشرائح"
+        ],
+        "correct": 0,
+        "explain": "يساعد ضبط مظهر Player على جعل الإطار الخارجي متناسقاً مع تصميم الشرائح."
+    },
+    {
+        "id": 88,
+        "q": "88. ما فائدة تفعيل خاصية (Accessible Text / Alt Text) للنصوص والصور والكائنات؟",
+        "options": [
+            "دعم إتاحة المحتوى وقراءته عبر قارئات الشاشة وتحسين إمكانية الوصول للمتعلمين ذوي الاحتياجات الخاصة",
+            "زيادة حجم خط العناوين فقط",
+            "حذف الكائنات من الخط الزمني",
+            "إيقاف تشغيل المتغيرات"
+        ],
+        "correct": 0,
+        "explain": "مراعاة إمكانية الوصول (Accessibility) تجعل المحتوى أكثر شمولاً وقابلية للاستخدام من فئات أوسع من المتعلمين."
+    },
+    {
+        "id": 89,
+        "q": "89. ما الخطأ الشائع عند تصدير ملف (Storyline) ورفعه إلى LMS؟",
+        "options": [
+            "رفع ملف المشروع المفتوح (.story) بدلاً من حزمة النشر المضغوطة (ZIP) الناتجة عن Publish LMS",
+            "ضغط الملف بصيغة ZIP بعد النشر من تبويب LMS",
+            "اختيار معيار SCORM المناسب للمنصة",
+            "اختبار الحزمة على مقرر تجريبي"
+        ],
+        "correct": 0,
+        "explain": "ملف .story هو ملف المصدر للتحرير في ستوري لاين، بينما تُرفع حزمة النشر المصدّرة لمنصة LMS."
+    },
+    {
+        "id": 90,
+        "q": "90. ما فائدة مراجعة (Tracking Options) خيارات التتبع في نافذة نشر LMS؟",
+        "options": [
+            "تحديد معيار إتمام المقرر للمتعلم في LMS (مثل إتمام عدد محدد من الشرائح، أو اجتياز شريحة نتيجة، أو كليهما)",
+            "تغيير لون خلفية شريحة المقدمة",
+            "إضافة تأثير ظل على الصور",
+            "حذف المتغيرات النصية"
+        ],
+        "correct": 0,
+        "explain": "تحدد خيارات التتبع كيف يحكم نظام إدارة التعلم على اكتمال المقرر أو نجاح المتعلم."
+    },
+    {
+        "id": 91,
+        "q": "91. ما الخطوة الأولى الموصى بها عند ظهور سلوك غير متوقع في شريحة تفاعلية أثناء المعاينة؟",
+        "options": [
+            "فحص لوحة المشغلات (Triggers Panel) وترتيبها وشروطها، ثم فحص حالات الكائنات (States) وإعدادات إعادة زيارة الشريحة",
+            "حذف الشريحة وإعادة بنائها من الصفر فوراً",
+            "إعادة تثبيت نظام التشغيل",
+            "تغيير لغة لوحة المفاتيح"
+        ],
+        "correct": 0,
+        "explain": "البدء بفحص المشغلات وشروطها وحالات الكائنات وإعدادات الشريحة يحدد سبب الخلل بدقة ومنهجية."
+    },
+    {
+        "id": 92,
+        "q": "92. لماذا يُنصح بتقسيم المقرر الكبير إلى مشاهد (Scenes) واضحة بدلاً من وضع عشرات الشرائح في مشهد واحد؟",
+        "options": [
+            "لتسهيل التنظيم البصري في Story View، وتقسيم المهام بين الفرق، وتسهيل المراجعة والتعديل",
+            "لأن ستوري لاين يسمح بـ 5 شرائح فقط في كل مشهد",
+            "لإلغاء الحاجة إلى كتابة السيناريو التعليمي",
+            "لتقليل جودة الصور إلى الأبيض والأسود"
+        ],
+        "correct": 0,
+        "explain": "تقسيم المشروع إلى مشاهد منطقية يجعل الهيكل أكثر وضوحاً وسهولة في الإدارة والتطوير."
+    },
+    {
+        "id": 93,
+        "q": "93. ما أهمية مواءمة التفاعل في ستوري لاين مع الهدف التعليمي للشريحة؟",
+        "options": [
+            "ضمان أن يخدم النقر أو السحب أو الاختيار هدف الفهم أو التطبيق الفعلي دون إرهاق المتعلم بتفاعلات شكلية لا معنى لها",
+            "زيادة عدد المشغلات في كل شريحة إلى أكثر من 20 مشغلاً",
+            "جعل جميع الشرائح بدون أزرار تنقل",
+            "إخفاء الهدف التعليمي عن المصمم"
+        ],
+        "correct": 0,
+        "explain": "التفاعل التعليمي الفعّال هو الذي يدعم الفهم والممارسة والتغذية الراجعة في خدمة الهدف التعليمي."
+    },
+    {
+        "id": 94,
+        "q": "94. ما فائدة إعداد سيناريو أو مخطط تدفق (Storyboard / Flowchart) قبل البدء في ستوري لاين؟",
+        "options": [
+            "تحديد المحتوى، والتفاعلات، والحالات، والمتغيرات، ومسارات التنقل مسبقاً مما يختصر وقت الإنتاج ويقلل التعديلات العشوائية",
+            "الاستغناء عن معاينة المشروع قبل النشر",
+            "تحويل المشروع إلى قاعدة بيانات",
+            "منع ظهور الطبقات في الشرائح"
+        ],
+        "correct": 0,
+        "explain": "التخطيط المسبق للسيناريو ومسارات التنقل يجعل التنفيذ داخل ستوري لاين أكثر انسيابية ودقة."
+    },
+    {
+        "id": 95,
+        "q": "95. كيف نحافظ على وضوح القراءة وسهولة التصفح في الشرائح العربية داخل ستوري لاين؟",
+        "options": [
+            "استخدام خطوط عربية واضحة، وحجم خط مقروء، وتباين لوني جيد، وتجنب تكديس النصوص الطويلة في شريحة واحدة",
+            "استخدام خطوط زخرفية دقيقة جداً وكتابة فقرات طويلة متلاصقة",
+            "جعل لون النص قريباً جداً من لون الخلفية",
+            "إخفاء شريط التمرير أو القص دون مراجعة"
+        ],
+        "correct": 0,
+        "explain": "الوضوح البصري والتباين الجيد وتقسيم المحتوى يعززان راحة المتعلم وسهولة استيعابه للمادة."
+    },
+    {
+        "id": 96,
+        "q": "96. متى نستخدم (Slide Trigger) مشغل على مستوى الشريحة بدلاً من ربطه بكائن محدد؟",
+        "options": [
+            "عندما نريد أن يقع الحدث عند بدء زمن الشريحة أو وصول المؤشر الزمني لنقطة معينة أو عند تغير متغير بغض النظر عن نقر كائن معين",
+            "عندما نريد أن يعمل الفعل فقط عند تمرير الماوس فوق زر محدد",
+            "لا توجد مشغلات على مستوى الشريحة",
+            "عندما نريد حذف الكائنات"
+        ],
+        "correct": 0,
+        "explain": "تُستخدم مشغلات الشريحة للأحداث المرتبطة بزمن الشريحة أو تغير المتغيرات أو خصائص الشريحة نفسها."
+    },
+    {
+        "id": 97,
+        "q": "97. ما فائدة مراجعة (Audio / Video) على الخط الزمني قبل النشر؟",
+        "options": [
+            "التأكد من وضوح الصوت، ومزامنته مع النصوص والحركات، وعدم وجود مقاطع مقطوعة أو ضجيج زائد",
+            "تحويل الفيديو إلى ملف نصي",
+            "حذف الخط الزمني من الشريحة",
+            "تغيير اسم المتغيرات الرقمية"
+        ],
+        "correct": 0,
+        "explain": "مراجعة الصوت والفيديو على الخط الزمني تضمن تزامناً سلساً وجودة ملائمة للمتعلم."
+    },
+    {
+        "id": 98,
+        "q": "98. ما الذي يميز المقرر التفاعلي الجيد في ستوري لاين عن العرض التقديمي التقليدي؟",
+        "options": [
+            "تفاعل المتعلم الحقيقي مع المحتوى، والحالات المتغيرة، والطبقات والسيناريوهات، والمتغيرات والشروط، والاختبارات والتتبع عبر LMS",
+            "عدم وجود أي صور أو نصوص فيه",
+            "الاعتماد على شريحة واحدة فقط دون تنقل",
+            "عدم إمكانية معاينته"
+        ],
+        "correct": 0,
+        "explain": "يتفوق ستوري لاين في بناء تجارب تعلم تفاعلية متكاملة تجمع بين التفاعل المنطقي والتقييم والتتبع."
+    },
+    {
+        "id": 99,
+        "q": "99. ما خلاصة العمل الاحترافي في برنامج ستوري لاين (Articulate Storyline)؟",
+        "options": [
+            "الجمع بين التصميم البصري المتقن، والمنطق الواضح للمشغلات والحالات والطبقات والمتغيرات، والاختبار الدقيق، والنشر المتوافق مع معايير LMS",
+            "الاعتماد على العشوائية وتجاهل المعاينة والتغذية الراجعة",
+            "استخدام متغيرات معقدة لكل شيء حتى لو لم يكن هناك حاجة",
+            "إهمال تنظيم المشاهد والشرائح والتسميات"
+        ],
+        "correct": 0,
+        "explain": "الإتقان في ستوري لاين يقوم على التكامل بين التصميم التعليمي، والمنطق التفاعلي المنظم، والاختبار والنشر السليم."
+    }
+];
+
+    function renderStorylineDiagram(kind) {
+      if (kind === "architecture") {
+        return `
+          <div class="my-4 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 840 215" class="w-full h-auto block" role="img" aria-label="رسم توضيحي لهيكل مشروع ستوري لاين: المشاهد والشرائح والطبقات والخط الزمني">
+              <rect x="0" y="0" width="840" height="215" rx="18" fill="#ffffff"/>
+              <text x="420" y="28" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">الهيكل البصري لمشروع ستوري لاين: من المشهد إلى الخط الزمني والطبقات</text>
+
+              <rect x="615" y="50" width="205" height="135" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+              <text x="717" y="76" text-anchor="middle" fill="#312e81" font-family="Cairo, sans-serif" font-size="13" font-weight="800">1. المشهد (Scene)</text>
+              <text x="717" y="98" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">وحدة أو محور تعليمي متكامل</text>
+              <rect x="632" y="112" width="171" height="24" rx="7" fill="#4f46e5"/>
+              <text x="717" y="128" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">شريحة 1 • شريحة 2 • شريحة 3</text>
+              <text x="717" y="160" text-anchor="middle" fill="#4338ca" font-family="Tajawal, sans-serif" font-size="10.5" font-weight="700">تظهر مترابطة في Story View</text>
+
+              <rect x="315" y="50" width="275" height="135" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+              <text x="452" y="76" text-anchor="middle" fill="#0c4a6e" font-family="Cairo, sans-serif" font-size="13" font-weight="800">2. الشريحة والطبقات (Slide + Layers)</text>
+              <rect x="335" y="90" width="235" height="28" rx="8" fill="#0284c7"/>
+              <text x="452" y="108" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="11" font-weight="700">Base Layer (الطبقة الأساسية للشريحة)</text>
+              <rect x="350" y="124" width="205" height="22" rx="7" fill="#38bdf8"/>
+              <text x="452" y="139" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="10" font-weight="800">Layer 1: نافذة شرح / تلميح</text>
+              <rect x="365" y="151" width="175" height="22" rx="7" fill="#bae6fd"/>
+              <text x="452" y="166" text-anchor="middle" fill="#0c4a6e" font-family="Cairo, sans-serif" font-size="10" font-weight="800">Layer 2: تغذية راجعة فورية</text>
+
+              <rect x="20" y="50" width="270" height="135" rx="14" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/>
+              <text x="155" y="76" text-anchor="middle" fill="#115e59" font-family="Cairo, sans-serif" font-size="13" font-weight="800">3. الخط الزمني (Timeline)</text>
+              <text x="155" y="98" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">توقيت ظهور واختفاء الكائنات بالثواني</text>
+              <line x1="42" y1="118" x2="268" y2="118" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="95" cy="118" r="6" fill="#0d9488"/>
+              <text x="95" y="136" text-anchor="middle" fill="#0f766e" font-family="Cairo, sans-serif" font-size="9.5" font-weight="700">Cue Point 1</text>
+              <circle cx="195" cy="118" r="6" fill="#d97706"/>
+              <text x="195" y="136" text-anchor="middle" fill="#b45309" font-family="Cairo, sans-serif" font-size="9.5" font-weight="700">Cue Point 2</text>
+              <text x="155" y="164" text-anchor="middle" fill="#115e59" font-family="Tajawal, sans-serif" font-size="10.5" font-weight="700">مزامنة الصوت والحركة والظهور</text>
+
+              <line x1="615" y1="118" x2="590" y2="118" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="315" y1="118" x2="290" y2="118" stroke="#64748b" stroke-width="2.5"/>
+            </svg>
+          </div>
+        `;
+      }
+      if (kind === "triggers") {
+        return `
+          <div class="my-4 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 840 195" class="w-full h-auto block" role="img" aria-label="رسم توضيحي لمعادلة المشغل Trigger والحالة State والشرط Condition">
+              <rect x="0" y="0" width="840" height="195" rx="18" fill="#ffffff"/>
+              <text x="420" y="28" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">كيف يعمل المشغل (Trigger) في ستوري لاين؟ (Action + Object + When + Condition)</text>
+
+              <rect x="635" y="54" width="185" height="110" rx="14" fill="#4f46e5"/>
+              <text x="727" y="82" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">1. الإجراء (Action)</text>
+              <text x="727" y="106" text-anchor="middle" fill="#e0e7ff" font-family="Tajawal, sans-serif" font-size="11">Show Layer • Change State</text>
+              <text x="727" y="128" text-anchor="middle" fill="#c7d2fe" font-family="Tajawal, sans-serif" font-size="11">Adjust Variable • Jump to</text>
+              <text x="727" y="150" text-anchor="middle" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="10" font-weight="700">ماذا سيفعل البرنامج؟</text>
+
+              <rect x="432" y="54" width="185" height="110" rx="14" fill="#0284c7"/>
+              <text x="524" y="82" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">2. الهدف (Target)</text>
+              <text x="524" y="106" text-anchor="middle" fill="#e0f2fe" font-family="Tajawal, sans-serif" font-size="11">الطبقة أو الكائن أو المتغير</text>
+              <text x="524" y="128" text-anchor="middle" fill="#bae6fd" font-family="Tajawal, sans-serif" font-size="11">أو الشريحة المقصودة</text>
+              <text x="524" y="150" text-anchor="middle" fill="#7dd3fc" font-family="Cairo, sans-serif" font-size="10" font-weight="700">على أي عنصر يقع الفعل؟</text>
+
+              <rect x="229" y="54" width="185" height="110" rx="14" fill="#0d9488"/>
+              <text x="321" y="82" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">3. متى (When)</text>
+              <text x="321" y="106" text-anchor="middle" fill="#ccfbf1" font-family="Tajawal, sans-serif" font-size="11">User clicks • Hover • Variable</text>
+              <text x="321" y="128" text-anchor="middle" fill="#99f6e4" font-family="Tajawal, sans-serif" font-size="11">Timeline starts / reaches</text>
+              <text x="321" y="150" text-anchor="middle" fill="#5eead4" font-family="Cairo, sans-serif" font-size="10" font-weight="700">ما الحدث الذي يشغّله؟</text>
+
+              <rect x="20" y="54" width="191" height="110" rx="14" fill="#d97706"/>
+              <text x="115" y="82" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">4. الشرط (If / Else)</text>
+              <text x="115" y="106" text-anchor="middle" fill="#fef3c7" font-family="Tajawal, sans-serif" font-size="11">إذا تحقق شرط متغير أو حالة</text>
+              <text x="115" y="128" text-anchor="middle" fill="#fde68a" font-family="Tajawal, sans-serif" font-size="11">مثل: Score >= 80 أو Done = True</text>
+              <text x="115" y="150" text-anchor="middle" fill="#fcd34d" font-family="Cairo, sans-serif" font-size="10" font-weight="700">قيد ذكي يضبط التنفيذ</text>
+
+              <line x1="635" y1="109" x2="617" y2="109" stroke="#475569" stroke-width="2.5"/>
+              <line x1="432" y1="109" x2="414" y2="109" stroke="#475569" stroke-width="2.5"/>
+              <line x1="229" y1="109" x2="211" y2="109" stroke="#475569" stroke-width="2.5"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (kind === "variables") {
+        return `
+          <div class="my-4 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 840 190" class="w-full h-auto block" role="img" aria-label="رسم توضيحي للمتغيرات والشروط في ستوري لاين">
+              <rect x="0" y="0" width="840" height="190" rx="18" fill="#ffffff"/>
+              <text x="420" y="28" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">آلية المتغيرات (Variables) والشروط (Conditions) وعرض القيم (%Var%)</text>
+
+              <rect x="610" y="50" width="210" height="114" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+              <text x="715" y="76" text-anchor="middle" fill="#065f46" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">أنواع المتغيرات الثلاثة</text>
+              <text x="715" y="100" text-anchor="middle" fill="#047857" font-family="Cairo, sans-serif" font-size="11" font-weight="700">True / False (منطقي)</text>
+              <text x="715" y="122" text-anchor="middle" fill="#047857" font-family="Cairo, sans-serif" font-size="11" font-weight="700">Text (نصي مثل الاسم)</text>
+              <text x="715" y="144" text-anchor="middle" fill="#047857" font-family="Cairo, sans-serif" font-size="11" font-weight="700">Number (عدّ ونقاط)</text>
+
+              <rect x="315" y="50" width="270" height="114" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+              <text x="450" y="76" text-anchor="middle" fill="#312e81" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">تعديل المتغير + الشرط (If)</text>
+              <text x="450" y="102" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">1) Adjust Variable (Set / Add)</text>
+              <text x="450" y="124" text-anchor="middle" fill="#4338ca" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">2) الشرط: If ViewedCount >= 3</text>
+              <text x="450" y="146" text-anchor="middle" fill="#b45309" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">3) ثم Jump to Slide (بالترتيب)</text>
+
+              <rect x="20" y="50" width="270" height="114" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="155" y="76" text-anchor="middle" fill="#92400e" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">العرض الديناميكي للشريحة</text>
+              <text x="155" y="104" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">%StudentName% • %Score%</text>
+              <text x="155" y="130" text-anchor="middle" fill="#78350f" font-family="Tajawal, sans-serif" font-size="11">تتحدث القيمة تلقائياً حسب</text>
+              <text x="155" y="148" text-anchor="middle" fill="#78350f" font-family="Tajawal, sans-serif" font-size="11">إدخال وتفاعل المتعلم</text>
+
+              <line x1="610" y1="107" x2="585" y2="107" stroke="#475569" stroke-width="2.5"/>
+              <line x1="315" y1="107" x2="290" y2="107" stroke="#475569" stroke-width="2.5"/>
+            </svg>
+          </div>
+        `;
+      }
+      if (kind === "quiz_recording") {
+        return `
+          <div class="my-4 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 840 190" class="w-full h-auto block" role="img" aria-label="رسم توضيحي للاختبارات التفاعلية وتسجيل الشاشة في ستوري لاين">
+              <rect x="0" y="0" width="840" height="190" rx="18" fill="#ffffff"/>
+              <text x="420" y="28" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">الاختبارات التفاعلية (Quizzes) وأنماط تسجيل الشاشة (Screen Recording)</text>
+
+              <rect x="435" y="50" width="385" height="114" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="627" y="76" text-anchor="middle" fill="#4c1d95" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">مسار الاختبار وشريحة النتيجة (Result Slide)</text>
+              <text x="627" y="102" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">قوالب Form View أو عناصر Freeform / Drag & Drop</text>
+              <text x="627" y="124" text-anchor="middle" fill="#5b21b6" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">Submit ← Feedback (صحيح/خطأ) ← Result Slide</text>
+              <text x="627" y="146" text-anchor="middle" fill="#6d28d9" font-family="Tajawal, sans-serif" font-size="10.5">حساب النسبة المئوية وحالة النجاح/الرسوب</text>
+
+              <rect x="20" y="50" width="390" height="114" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+              <text x="215" y="76" text-anchor="middle" fill="#0c4a6e" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">أنماط تسجيل الشاشة الثلاثة</text>
+              <text x="215" y="102" text-anchor="middle" fill="#0369a1" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">View Mode: عرض توضيحي للخطوات</text>
+              <text x="215" y="124" text-anchor="middle" fill="#0369a1" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">Try Mode: محاكاة تدريبية مع تلميحات</text>
+              <text x="215" y="146" text-anchor="middle" fill="#0369a1" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">Test Mode: اختبار عملي بدون تلميحات</text>
+
+              <line x1="435" y1="107" x2="410" y2="107" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5"/>
+            </svg>
+          </div>
+        `;
+      }
+      if (kind === "checklist") {
+        return `
+          <div class="my-4 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 840 165" class="w-full h-auto block" role="img" aria-label="رسم توضيحي لمراحل جودة مشروع ستوري لاين قبل التسليم">
+              <rect x="0" y="0" width="840" height="165" rx="18" fill="#ffffff"/>
+              <text x="420" y="28" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">سلسلة ضمان الجودة قبل اعتماد ونشر مشروع ستوري لاين</text>
+
+              <rect x="630" y="50" width="190" height="88" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+              <text x="725" y="82" text-anchor="middle" fill="#312e81" font-family="Cairo, sans-serif" font-size="12" font-weight="800">1. هيكلة وتسمية</text>
+              <text x="725" y="106" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="10.5">مشاهد، شرائح، طبقات، متغيرات</text>
+
+              <rect x="425" y="50" width="185" height="88" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+              <text x="517" y="82" text-anchor="middle" fill="#065f46" font-family="Cairo, sans-serif" font-size="12" font-weight="800">2. ترتيب المشغلات</text>
+              <text x="517" y="106" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="10.5">شروط If/Else وإعادة الزيارة</text>
+
+              <rect x="220" y="50" width="185" height="88" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+              <text x="312" y="82" text-anchor="middle" fill="#92400e" font-family="Cairo, sans-serif" font-size="12" font-weight="800">3. معاينة وتقييم</text>
+              <text x="312" y="106" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="10.5">Preview للأسئلة والصوت والحركة</text>
+
+              <rect x="20" y="50" width="180" height="88" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+              <text x="110" y="82" text-anchor="middle" fill="#0c4a6e" font-family="Cairo, sans-serif" font-size="12" font-weight="800">4. نشر وتتبع LMS</text>
+              <text x="110" y="106" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="10.5">SCORM / xAPI / HTML5 + فحص</text>
+
+              <line x1="630" y1="94" x2="610" y2="94" stroke="#475569" stroke-width="2"/>
+              <line x1="425" y1="94" x2="405" y2="94" stroke="#475569" stroke-width="2"/>
+              <line x1="220" y1="94" x2="200" y2="94" stroke="#475569" stroke-width="2"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="my-4 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <svg viewBox="0 0 840 185" class="w-full h-auto block" role="img" aria-label="رسم توضيحي لمسار النشر والتتبع في ستوري لاين ومنصات LMS">
+            <rect x="0" y="0" width="840" height="185" rx="18" fill="#ffffff"/>
+            <text x="420" y="28" text-anchor="middle" fill="#0f172a" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">دورة النشر والتتبع: من ملف (.story) إلى منصة LMS والويب</text>
+
+            <rect x="615" y="52" width="205" height="108" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="717" y="80" text-anchor="middle" fill="#312e81" font-family="Cairo, sans-serif" font-size="13" font-weight="800">ملف المصدر (.story)</text>
+            <text x="717" y="104" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">المشاهد، الشرائح، الطبقات</text>
+            <text x="717" y="126" text-anchor="middle" fill="#4338ca" font-family="Tajawal, sans-serif" font-size="11">المشغلات، المتغيرات، الأسئلة</text>
+
+            <rect x="315" y="52" width="270" height="108" rx="14" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.6"/>
+            <text x="450" y="80" text-anchor="middle" fill="#115e59" font-family="Cairo, sans-serif" font-size="13" font-weight="800">إعدادات النشر (Publish)</text>
+            <text x="450" y="104" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">LMS (SCORM 1.2 / 2004 / xAPI)</text>
+            <text x="450" y="126" text-anchor="middle" fill="#0f766e" font-family="Tajawal, sans-serif" font-size="11">Web (HTML5) • Video • Word</text>
+
+            <rect x="20" y="52" width="265" height="108" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="152" y="80" text-anchor="middle" fill="#92400e" font-family="Cairo, sans-serif" font-size="13" font-weight="800">البيئة التشغيلية والتقارير</text>
+            <text x="152" y="104" text-anchor="middle" fill="#334155" font-family="Tajawal, sans-serif" font-size="11">تتبع الإتمام، الدرجة، والحالة</text>
+            <text x="152" y="126" text-anchor="middle" fill="#b45309" font-family="Tajawal, sans-serif" font-size="11">تشغيل سلس على سطح المكتب والجوال</text>
+
+            <line x1="615" y1="106" x2="585" y2="106" stroke="#475569" stroke-width="2.5"/>
+            <line x1="315" y1="106" x2="285" y2="106" stroke="#475569" stroke-width="2.5"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderCurrentScreen() {
+      const container = document.getElementById("screenContainer");
+      if (!container) return;
+      container.classList.remove("screen-animate");
+      void container.offsetWidth;
+      container.classList.add("screen-animate");
+      container.innerHTML = renderScreenContent(appState.currentScreen);
+      if (appState.currentScreen === 6) {
+        bindQuestionCardSwipe();
+      } else {
+        unbindQuestionCardSwipe();
+      }
+    }
+
+    function getFilteredQuizQuestions() {
+      if (appState.quizFilter === "unanswered") {
+        return storylineQuizBank.filter((q) => appState.quizAnswers[q.id] === undefined);
+      }
+      if (appState.quizFilter === "wrong" && appState.quizSubmitted) {
+        return storylineQuizBank.filter((q) => appState.quizAnswers[q.id] !== q.correct);
+      }
+      return storylineQuizBank;
+    }
+
+    function renderScreenContent(index) {
+      switch (index) {
+        case 0:
+          return `
+            <div class="space-y-6">
+              <div class="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-indigo-900 via-blue-950 to-slate-950 text-white p-5 sm:p-8 shadow-xl border border-indigo-400/30">
+                <div class="space-y-3 max-w-4xl">
+                  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/15 text-sky-200 border border-sky-300/35 text-xs font-extrabold">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>دليل تطبيقي شامل • برنامج ستوري لاين (Articulate Storyline) • 99 سؤالاً</span>
+                  </div>
+                  <h2 class="font-heading font-black text-xl sm:text-3xl leading-snug">
+                    شرح عملي وتفاعلي لبرنامج <span class="text-sky-300">ستوري لاين (Storyline)</span>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    دليل منظم يشرح مفاهيم وأدوات برنامج ستوري لاين لإنتاج الدروس والوحدات التفاعلية والاختبارات والسيناريوهات المتفرعة؛ مدعوماً برسوم توضيحية مبسطة في كل جزئية وبنك أسئلة تفاعلي متكامل يضم <strong>99 سؤالاً</strong>.
+                  </p>
+                  <div class="flex flex-wrap gap-2.5 pt-2">
+                    <button onclick="goToScreen(1)" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-md">
+                      <span>ابدأ شرح ستوري لاين</span>
+                      <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <button onclick="goToScreen(6)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                      <i class="fa-solid fa-clipboard-check"></i>
+                      <span>اختبار ستوري لاين التفاعلي (99 سؤالاً)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              ${renderStorylineDiagram("architecture")}
+
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h3 class="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-white mb-2">
+                  خريطة محاور شرح برنامج ستوري لاين
+                </h3>
+                <div class="table-outer-pad bg-indigo-50/50 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/60">
+                  <div class="table-mobile-fit rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <table>
+                      <thead>
+                        <tr class="bg-indigo-900 text-white">
+                          <th class="w-1/4">المحور</th>
+                          <th class="w-2/5">أبرز العناصر العملية</th>
+                          <th class="w-7/20">ما الذي يحققه في المقرر؟</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tr>
+                          <td class="font-bold text-indigo-700 dark:text-indigo-300">الواجهة والخط الزمني</td>
+                          <td>Story View، Slide View، Timeline، Cue Points، وخصائص الشريحة.</td>
+                          <td>تنظيم الهيكل العام وضبط توقيت ظهور العناصر ومزامنتها.</td>
+                        </tr>
+                        <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                          <td class="font-bold text-sky-700 dark:text-sky-300">المشغلات والحالات والطبقات</td>
+                          <td>Triggers، States (Hover, Selected, Visited...)، وSlide Layers.</td>
+                          <td>بناء تفاعل ثري ونوافذ منبثقة وتغذية راجعة دون تكرار الشرائح.</td>
+                        </tr>
+                        <tr>
+                          <td class="font-bold text-emerald-700 dark:text-emerald-300">المتغيرات والشروط</td>
+                          <td>True/False، Text، Number، وشروط If / Else وترتيب المشغلات.</td>
+                          <td>تتبع تقدم المتعلم وحساب النقاط وفتح المسارات وفق شروط ذكية.</td>
+                        </tr>
+                        <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                          <td class="font-bold text-purple-700 dark:text-purple-300">الاختبارات والنشر</td>
+                          <td>Form View، Freeform، Question Banks، Result Slide، SCORM، وxAPI.</td>
+                          <td>قياس التحصيل وتصدير حزمة متوافقة مع LMS للتتبع والتقارير.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 1:
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold pill-badge-center">المحور الأول • الواجهة والخط الزمني</span>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                  أنماط العرض، المشاهد (Scenes)، الشرائح (Slides)، والخط الزمني (Timeline)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  يعتمد ستوري لاين على بيئة عمل مقسمة بوضوح: في <strong>Story View</strong> ترى الخريطة الشاملة للمشاهد (Scenes) والشرائح (Slides) والأسهم الرابطة بينها؛ وفي <strong>Slide View</strong> تصمم محتوى الشريحة وطبقاتها وتضبط مشغلاتها وخطها الزمني.
+                </p>
+
+                ${renderStorylineDiagram("architecture")}
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="p-5 sm:p-6 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-2">
+                    <h3 class="font-heading font-extrabold text-sm sm:text-base text-indigo-800 dark:text-indigo-300">المشاهد والشرائح وإعادة الزيارة</h3>
+                    <ul class="list-disc pr-5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                      <li><strong>المشهد (Scene):</strong> يجمع شرائح درس أو وحدة تدريبية لتسهيل تنظيم المشروع وتتبعه.</li>
+                      <li><strong>إعادة زيارة الشريحة (When revisiting):</strong> <em>Automatically decide</em> يترك القرار للبرنامج، و<em>Resume saved state</em> يحفظ حالة الكائنات كما تركها المتعلم، و<em>Reset to initial state</em> يعيدها لوضعها الأول عند العودة.</li>
+                    </ul>
+                  </div>
+                  <div class="p-5 sm:p-6 rounded-2xl bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 space-y-2">
+                    <h3 class="font-heading font-extrabold text-sm sm:text-base text-teal-800 dark:text-teal-300">الخط الزمني (Timeline) ونقاط الإشارة (Cue Points)</h3>
+                    <ul class="list-disc pr-5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                      <li>يتحكم في توقيت بداية ونهاية كل عنصر (نص، صورة، صوت، فيديو، شكل) على الشريحة أو الطبقة.</li>
+                      <li>تُستخدم <strong>Cue Points</strong> لوضع علامات زمنية دقيقة لمزامنة ظهور عنصر أو إطلاق مشغل عند وصول المؤشر إليها.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 2:
+          const trigSteps = [
+            { title: "1. المشغلات (Triggers)", desc: "هي محرك التفاعل في ستوري لاين؛ تتكون من: إجراء (Action) + عنصر مستهدف + متى يحدث (When) + شرط اختياري (Condition). ويُنفذ من الأعلى إلى الأسفل." },
+            { title: "2. الحالات (States)", desc: "تمثل أشكالاً ومظاهر متعددة للكائن نفسه (مثل Normal، Hover، Down، Visited، Selected، Disabled) أو حالات مخصصة لتوضيح الاختيار أو الإتمام أو القفل." },
+            { title: "3. الطبقات (Layers)", desc: "شرائح فرعية شفافة تعلو الطبقة الأساسية (Base Layer) لعرض نوافذ شرح أو تلميحات أو تغذية راجعة دون تكديس عناصر كثيرة في شريحة واحدة." }
+          ];
+          const curTrig = trigSteps[appState.activeTriggerStep] || trigSteps[0];
+
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-extrabold pill-badge-center">المحور الثاني • المشغلات والحالات والطبقات</span>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                  إتقان الثلاثي التفاعلي: المشغلات (Triggers)، الحالات (States)، والطبقات (Layers)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  هذه النقطة هي الأكثر تسبباً في الحيرة للمبتدئين في ستوري لاين: متى نستخدم <strong>State</strong>؟ ومتى نستخدم <strong>Layer</strong>؟ ومتى نكتب <strong>Trigger</strong>؟ الرسم التوضيحي التالي يوضح الفكرة ببساطة.
+                </p>
+
+                ${renderStorylineDiagram("triggers")}
+
+                <div class="flex flex-wrap gap-2">
+                  ${trigSteps.map((st, idx) => `
+                    <button onclick="selectTriggerStep(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+                      appState.activeTriggerStep === idx
+                        ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                        : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
+                    }">${st.title}</button>
+                  `).join("")}
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+                  <h4 class="font-heading font-extrabold text-sm text-indigo-900 dark:text-indigo-200 mb-1">${curTrig.title}</h4>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${curTrig.desc}</p>
+                </div>
+
+                <div class="table-outer-pad bg-sky-50/50 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/60">
+                  <div class="table-mobile-fit rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <table>
+                      <thead>
+                        <tr class="bg-sky-900 text-white">
+                          <th class="w-1/4">العنصر</th>
+                          <th class="w-3/8">متى تختاره؟</th>
+                          <th class="w-3/8">مثال عملي سريع</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tr>
+                          <td class="font-bold text-sky-700 dark:text-sky-300">الحالة (State)</td>
+                          <td>عندما يتغير مظهر الكائن نفسه (لون، أيقونة، نص، قفل).</td>
+                          <td>تحويل الزر إلى حالة <em>Visited</em> بعد قراءة المحور أو <em>Disabled</em> قبل إتمام شرط.</td>
+                        </tr>
+                        <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                          <td class="font-bold text-sky-700 dark:text-sky-300">الطبقة (Layer)</td>
+                          <td>عندما يظهر محتوى إضافي أو نافذة شرح فوق الشريحة.</td>
+                          <td>إظهار طبقة شرح تفصيلي عند النقر على نقطة ساخنة (Hotspot) فوق مخطط.</td>
+                        </tr>
+                        <tr>
+                          <td class="font-bold text-sky-700 dark:text-sky-300">المشغل (Trigger)</td>
+                          <td>لربط أي فعل أو انتقال أو تعديل قيمة بحدث أو شرط.</td>
+                          <td>إظهار الطبقة أو تغيير الحالة أو تعديل المتغير عند النقر على الزر.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 3:
+          const varTypes = [
+            { title: "متغير منطقي (True / False)", desc: "يحتمل قيمتين فقط (True أو False)؛ مثالي لتتبع إتمام مهمة أو فتح قفل أو التحقق من زيارة قسم معين." },
+            { title: "متغير نصي (Text)", desc: "يخزن نصاً يكتبه المتعلم (مثل الاسم في مربع إدخال Text Entry) لعرضه لاحقاً داخل الشرائح باستخدام الصيغة %VariableName%." },
+            { title: "متغير رقمي (Number)", desc: "يخزن أرقاماً ويقبل الجمع والطرح والضبط؛ مثالي لعدّ النقاط أو حساب عدد البطاقات التي تم استعراضها." }
+          ];
+          const curVar = varTypes[appState.activeVarType] || varTypes[0];
+
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold pill-badge-center">المحور الثالث • المتغيرات والشروط</span>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                  المتغيرات (Variables)، عرض القيم (%...%)، الشروط (Conditions)، وترتيب التنفيذ
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  تمنح المتغيرات (Variables) المقرر ذاكرة ذكية تحتفظ بالقيم عبر الشرائح المختلفة، بينما تحدد الشروط (Conditions) متى يُنفذ المشغل فعله بناءً على قيمة متغير أو حالة كائن.
+                </p>
+
+                ${renderStorylineDiagram("variables")}
+
+                <div class="flex flex-wrap gap-2">
+                  ${varTypes.map((vt, idx) => `
+                    <button onclick="selectVarType(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+                      appState.activeVarType === idx
+                        ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                        : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
+                    }">${vt.title}</button>
+                  `).join("")}
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2">
+                  <h4 class="font-heading font-extrabold text-sm text-emerald-900 dark:text-emerald-200">${curVar.title}</h4>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${curVar.desc}</p>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2">
+                  <h3 class="font-heading font-extrabold text-sm sm:text-base text-amber-900 dark:text-amber-200">تنبيه مهم جداً عند استخدام المتغيرات والانتقال بين الشرائح</h3>
+                  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    لإظهار قيمة متغير داخل مربع نص نكتب اسم المتغير بين علامتي النسبة المئوية مثل <code dir="ltr" class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100">%StudentName%</code>. وعند ربط زر بتعديل متغير ثم الانتقال لشريحة أخرى، ضع مشغل <strong>Adjust variable</strong> أولاً ثم مشغل <strong>Jump to slide</strong> ثانياً.
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 4:
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-xs font-extrabold pill-badge-center">المحور الرابع • الاختبارات وتسجيل الشاشة</span>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                  بناء الاختبارات التفاعلية، شريحة النتيجة (Result Slide)، وتسجيل الشاشة (Screen Recording)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  يجمع ستوري لاين بين التقييم التفاعلي (الأسئلة الجاهزة والحرة وشريحة النتيجة والتغذية الراجعة) وبين تسجيل الشاشة لإنشاء عروض أو محاكاة تدريبية أو اختبارات عملية خطوة بخطوة.
+                </p>
+
+                ${renderStorylineDiagram("quiz_recording")}
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="p-5 sm:p-6 rounded-2xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 space-y-2">
+                    <h3 class="font-heading font-extrabold text-sm sm:text-base text-purple-800 dark:text-purple-300">الأسئلة التقييمية وشريحة النتيجة</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                      يمكن إنشاء أسئلة الاختيار من متعدد، والصح والخطأ، والمطابقة، والسحب والإفلات، وإكمال الفراغ إما عبر قوالب جاهزة أو بتحويل عناصر مصممة إلى <strong>Freeform</strong>، ثم ربطها بشريحة <strong>Result Slide</strong> لاحتساب الدرجة ونسبة النجاح وتقديم التغذية الراجعة الصحيحة والخاطئة.
+                    </p>
+                  </div>
+                  <div class="p-5 sm:p-6 rounded-2xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 space-y-2">
+                    <h3 class="font-heading font-extrabold text-sm sm:text-base text-sky-800 dark:text-sky-300">تسجيل الشاشة والمحاكاة التفاعلية</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                      تتيح أداة تسجيل الشاشة التقاط خطوات العمل على البرمجيات والمواقع وإدراجها كشرائح أو فيديو، أو تحويلها إلى تدريب تفاعلي يوجّه المتعلم أو يختبر تطبيقه العملي للخطوات.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 5:
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold pill-badge-center">المحور الخامس • النشر ومعايير LMS</span>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                  إعداد المشغّل (Player) ومعايير النشر: SCORM وxAPI وHTML5
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  بعد اكتمال التصميم والمعاينة (Preview)، نضبط المشغّل (Player) من حيث الفهرس، والمصادر، وأزرار التنقل، ثم نختار صيغة النشر المناسبة لبيئة التشغيل المستهدفة.
+                </p>
+
+                ${renderStorylineDiagram("publish")}
+
+                <div class="table-outer-pad bg-indigo-50/50 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/60">
+                  <div class="table-mobile-fit rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <table>
+                      <thead>
+                        <tr class="bg-indigo-900 text-white">
+                          <th class="w-1/4">هدف النشر</th>
+                          <th class="w-1/4">الخيار الأنسب</th>
+                          <th class="w-1/2">أبرز ما يميزه</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tr>
+                          <td class="font-bold text-indigo-700 dark:text-indigo-300">منصة إدارة تعلم (LMS)</td>
+                          <td class="font-bold">LMS (SCORM 1.2 / 2004 / xAPI)</td>
+                          <td>ينتج حزمة مضغوطة (ZIP) لتتبع إتمام المتعلم، والدرجة، وحالة النجاح/الرسوب داخل المنصة.</td>
+                        </tr>
+                        <tr class="bg-slate-50/70 dark:bg-slate-800/40">
+                          <td class="font-bold text-sky-700 dark:text-sky-300">موقع ويب أو استضافة مستقلة</td>
+                          <td class="font-bold">Web (HTML5)</td>
+                          <td>مناسب للعرض المباشر على الويب أو تضمينه ضمن صفحات ومواقع تعليمية.</td>
+                        </tr>
+                        <tr>
+                          <td class="font-bold text-emerald-700 dark:text-emerald-300">عرض مرئي أو طباعة/مراجعة</td>
+                          <td class="font-bold">Video / Word</td>
+                          <td>مناسب لإنتاج فيديو تعليمي أو مستند مراجعة ومحتوى نصي للمشروع.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 6:
+          const filteredQs = getFilteredQuizQuestions();
+          const totalFiltered = filteredQs.length;
+          if (totalFiltered === 0) {
+            return `
+              <div class="space-y-6">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                  <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" onclick="setQuizFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${appState.quizFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">
+                        الكل (${storylineQuizBank.length})
+                      </button>
+                      <button type="button" onclick="setQuizFilter('unanswered')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${appState.quizFilter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">
+                        غير المجاب عنها (${storylineQuizBank.filter(q => appState.quizAnswers[q.id] === undefined).length})
+                      </button>
+                      ${appState.quizSubmitted ? `
+                        <button type="button" onclick="setQuizFilter('wrong')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${appState.quizFilter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">
+                          غير الصحيحة (${storylineQuizBank.filter(q => appState.quizAnswers[q.id] !== q.correct).length})
+                        </button>
+                      ` : ""}
+                    </div>
+                  </div>
+                  <div class="p-7 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center space-y-3">
+                    <p class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">لا توجد أسئلة مطابقة للتصفية الحالية.</p>
+                    <button type="button" onclick="setQuizFilter('all')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">عرض جميع الأسئلة</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (appState.quizIndex >= totalFiltered) appState.quizIndex = 0;
+          if (appState.quizIndex < 0) appState.quizIndex = 0;
+          const item = filteredQs[appState.quizIndex];
+          const chosen = appState.quizAnswers[item.id];
+          const isCorrect = chosen === item.correct;
+          const answeredCount = Object.keys(appState.quizAnswers).length;
+
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-extrabold pill-badge-center mb-2">التقويم التفاعلي الشامل • تنقل بالسحب اليدوي</span>
+                    <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                      الاختبار التفاعلي على برنامج ستوري لاين (${storylineQuizBank.length} سؤالاً)
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      تمت الإجابة على <strong>${answeredCount}</strong> من <strong>${storylineQuizBank.length}</strong> سؤالاً • السؤال <strong>${appState.quizIndex + 1}</strong> من <strong>${totalFiltered}</strong>
+                    </p>
+                  </div>
+                  ${appState.quizSubmitted ? `
+                    <div class="px-4 py-2.5 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-black text-sm shrink-0">
+                      النتيجة الإجمالية: ${appState.quizScore} / ${storylineQuizBank.length} (${Math.round((appState.quizScore / storylineQuizBank.length) * 100)}%)
+                    </div>
+                  ` : ""}
+                </div>
+
+                <!-- Filters & Swipe Hint -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setQuizFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${appState.quizFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">
+                      الكل (${storylineQuizBank.length})
+                    </button>
+                    <button type="button" onclick="setQuizFilter('unanswered')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${appState.quizFilter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">
+                      غير المجاب عنها (${storylineQuizBank.filter(q => appState.quizAnswers[q.id] === undefined).length})
+                    </button>
+                    ${appState.quizSubmitted ? `
+                      <button type="button" onclick="setQuizFilter('wrong')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${appState.quizFilter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">
+                        غير الصحيحة (${storylineQuizBank.filter(q => appState.quizAnswers[q.id] !== q.correct).length})
+                      </button>
+                    ` : ""}
+                  </div>
+
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1.5 rounded-xl border border-indigo-200/70 dark:border-indigo-800/60">
+                    <i class="fa-solid fa-hand"></i>
+                    <span>شد مربع السؤال بإيدك يميناً للتالي أو يساراً للسابق</span>
+                  </div>
+                </div>
+
+                <!-- Single Swipeable Question Box (Pure Hand Drag / Swipe Navigation) -->
+                <div id="questionSwipeCard" class="question-swipe-card p-5 sm:p-7 rounded-3xl bg-gradient-to-br from-slate-50 to-indigo-50/40 dark:from-slate-800/80 dark:to-slate-900 border-2 border-indigo-200/80 dark:border-indigo-700/70 shadow-md space-y-4">
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-700/80">
+                    <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">
+                      سؤال ${appState.quizIndex + 1} / ${totalFiltered}
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <i class="fa-solid fa-arrows-left-right text-indigo-500"></i>
+                      <span>شد يميناً (التالي) • شد يساراً (السابق)</span>
+                    </span>
+                  </div>
+
+                  <p class="font-heading font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed">${item.q}</p>
+
+                  <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+                    ${item.options.map((opt, idx) => {
+                      const selected = chosen === idx;
+                      let btnCls = "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400";
+                      if (selected && !appState.quizSubmitted) {
+                        btnCls = "bg-indigo-600 text-white border-indigo-600 font-bold shadow-sm";
+                      } else if (appState.quizSubmitted) {
+                        if (idx === item.correct) {
+                          btnCls = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                        } else if (selected && idx !== item.correct) {
+                          btnCls = "bg-rose-600 text-white border-rose-600 font-bold";
+                        }
+                      }
+                      return `
+                        <button type="button" onclick="chooseQuizOption('${item.id}', ${idx})" class="w-full text-right p-3 rounded-xl border text-xs sm:text-sm transition ${btnCls}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  ${appState.quizSubmitted ? `
+                    <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800'}">
+                      <strong>التوضيح:</strong> ${item.explain}
+                    </div>
+                  ` : ""}
+
+                  <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+                    <span>← شد لليسار للرجوع للسابق</span>
+                    <span>شد لليمين للانتقال للتالي →</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="submitStorylineQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm transition shadow-md">
+                      تصحيح الاختبار (${storylineQuizBank.length} سؤالاً) وعرض التغذية الراجعة
+                    </button>
+                    <button type="button" onclick="resetStorylineQuiz()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm transition">
+                      إعادة المحاولة
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 7:
+        default:
+          return `
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold pill-badge-center">الخلاصة وقائمة الفحص</span>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                  قائمة فحص سريعة قبل تسليم ونشر مشروع ستوري لاين
+                </h2>
+
+                ${renderStorylineDiagram("checklist")}
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2">
+                    <h3 class="font-heading font-extrabold text-sm text-emerald-800 dark:text-emerald-300">التنظيم والمنطق التفاعلي</h3>
+                    <ul class="list-disc pr-5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                      <li>تسمية المشاهد والشرائح والطبقات والمتغيرات بأسماء واضحة ومنظمة.</li>
+                      <li>التحقق من ترتيب المشغلات خاصة عند الجمع بين تعديل المتغيرات والانتقال بين الشرائح.</li>
+                      <li>مراجعة سلوك إعادة زيارة الشرائح (When revisiting) وتراكب الطبقات.</li>
+                    </ul>
+                  </div>
+                  <div class="p-5 sm:p-6 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-2">
+                    <h3 class="font-heading font-extrabold text-sm text-indigo-800 dark:text-indigo-300">الاختبار والنشر والمواءمة</h3>
+                    <ul class="list-disc pr-5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 space-y-1.5">
+                      <li>معاينة الشرائح والمشاهد والتحقق من عمل الأسئلة وشريحة النتيجة والتغذية الراجعة.</li>
+                      <li>اختيار معيار النشر المناسب (SCORM أو xAPI أو HTML5) واختبار الحزمة على المنصة المستهدفة.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    let swipeState = {
+      active: false,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      dx: 0,
+      lockedAxis: null
+    };
+
+    function stepQuestionBySwipe(delta, directionHint = null) {
+      const filteredQs = getFilteredQuizQuestions();
+      const total = filteredQs.length;
+      if (total === 0) return;
+
+      const targetIdx = appState.quizIndex + delta;
+      if (targetIdx < 0 || targetIdx >= total) {
+        const card = document.getElementById("questionSwipeCard");
+        if (card) {
+          card.classList.remove("is-dragging");
+          card.style.transform = "translateX(0) rotate(0deg)";
+          card.style.opacity = "1";
+        }
+        hideSwipeBadges();
+        showToast(delta > 0 ? "وصلت إلى آخر سؤال في القائمة." : "أنت في السؤال الأول بالفعل.", "info");
+        return;
+      }
+
+      const card = document.getElementById("questionSwipeCard");
+      hideSwipeBadges();
+
+      if (card) {
+        card.classList.remove("is-dragging");
+        const exitX = directionHint === "right" ? 130 : directionHint === "left" ? -130 : (delta > 0 ? 110 : -110);
+        const exitRot = exitX * 0.04;
+        card.style.transform = `translate3d(${exitX}px, 0, 0) rotate(${exitRot}deg)`;
+        card.style.opacity = "0";
+        setTimeout(() => {
+          appState.quizIndex = targetIdx;
+          renderCurrentScreen();
+          const nextCard = document.getElementById("questionSwipeCard");
+          if (nextCard) {
+            const enterX = -exitX * 0.65;
+            nextCard.style.transition = "none";
+            nextCard.style.transform = `translate3d(${enterX}px, 0, 0) rotate(${-exitRot * 0.6}deg)`;
+            nextCard.style.opacity = "0";
+            void nextCard.offsetWidth;
+            nextCard.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, box-shadow 0.2s ease";
+            nextCard.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+            nextCard.style.opacity = "1";
+          }
+        }, 160);
+      } else {
+        appState.quizIndex = targetIdx;
+        renderCurrentScreen();
+      }
+    }
+
+    function updateSwipeBadges(dx) {
+      const rightBadge = document.getElementById("swipeBadgeRight");
+      const leftBadge = document.getElementById("swipeBadgeLeft");
+      if (!rightBadge || !leftBadge) return;
+
+      if (dx > 24) {
+        const intensity = Math.min(1, (dx - 24) / 70);
+        rightBadge.style.opacity = String(intensity);
+        rightBadge.style.transform = `translateY(-50%) scale(${0.92 + intensity * 0.08})`;
+        leftBadge.style.opacity = "0";
+      } else if (dx < -24) {
+        const intensity = Math.min(1, (-dx - 24) / 70);
+        leftBadge.style.opacity = String(intensity);
+        leftBadge.style.transform = `translateY(-50%) scale(${0.92 + intensity * 0.08})`;
+        rightBadge.style.opacity = "0";
+      } else {
+        hideSwipeBadges();
+      }
+    }
+
+    function hideSwipeBadges() {
+      const rightBadge = document.getElementById("swipeBadgeRight");
+      const leftBadge = document.getElementById("swipeBadgeLeft");
+      if (rightBadge) rightBadge.style.opacity = "0";
+      if (leftBadge) leftBadge.style.opacity = "0";
+    }
+
+    function handleCardPointerDown(e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const card = document.getElementById("questionSwipeCard");
+      if (!card) return;
+
+      swipeState.active = true;
+      swipeState.pointerId = e.pointerId;
+      swipeState.startX = e.clientX;
+      swipeState.startY = e.clientY;
+      swipeState.dx = 0;
+      swipeState.lockedAxis = null;
+
+      card.classList.add("is-dragging");
+      try { card.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+
+    function handleCardPointerMove(e) {
+      if (!swipeState.active || e.pointerId !== swipeState.pointerId) return;
+      const diffX = e.clientX - swipeState.startX;
+      const diffY = e.clientY - swipeState.startY;
+
+      if (!swipeState.lockedAxis) {
+        if (Math.abs(diffX) > 10 || Math.abs(diffY) > 10) {
+          swipeState.lockedAxis = Math.abs(diffX) >= Math.abs(diffY) ? "x" : "y";
+        }
+      }
+
+      if (swipeState.lockedAxis === "y") return;
+
+      swipeState.dx = diffX;
+      const card = document.getElementById("questionSwipeCard");
+      if (card) {
+        const rot = Math.max(-9, Math.min(9, diffX * 0.032));
+        const op = Math.max(0.62, 1 - Math.abs(diffX) / 420);
+        card.style.transform = `translate3d(${diffX}px, 0, 0) rotate(${rot}deg)`;
+        card.style.opacity = String(op);
+      }
+      updateSwipeBadges(diffX);
+    }
+
+    function handleCardPointerUp(e) {
+      if (!swipeState.active || e.pointerId !== swipeState.pointerId) return;
+      const card = document.getElementById("questionSwipeCard");
+      try { if (card) card.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      const dx = swipeState.dx;
+      const axis = swipeState.lockedAxis;
+      swipeState.active = false;
+      swipeState.pointerId = null;
+      swipeState.dx = 0;
+      swipeState.lockedAxis = null;
+
+      hideSwipeBadges();
+
+      const threshold = 55;
+      if (axis === "x" && Math.abs(dx) > 12) {
+        suppressNextOptionClick = true;
+        setTimeout(() => { suppressNextOptionClick = false; }, 120);
+      }
+      if (axis === "x" && dx >= threshold) {
+        stepQuestionBySwipe(1, "right");
+      } else if (axis === "x" && dx <= -threshold) {
+        stepQuestionBySwipe(-1, "left");
+      } else if (card) {
+        card.classList.remove("is-dragging");
+        card.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+        card.style.opacity = "1";
+      }
+    }
+
+    function bindQuestionCardSwipe() {
+      unbindQuestionCardSwipe();
+      const card = document.getElementById("questionSwipeCard");
+      if (!card) return;
+      card.addEventListener("pointerdown", handleCardPointerDown);
+      card.addEventListener("pointermove", handleCardPointerMove);
+      card.addEventListener("pointerup", handleCardPointerUp);
+      card.addEventListener("pointercancel", handleCardPointerUp);
+    }
+
+    function unbindQuestionCardSwipe() {
+      hideSwipeBadges();
+      const card = document.getElementById("questionSwipeCard");
+      if (!card) return;
+      card.removeEventListener("pointerdown", handleCardPointerDown);
+      card.removeEventListener("pointermove", handleCardPointerMove);
+      card.removeEventListener("pointerup", handleCardPointerUp);
+      card.removeEventListener("pointercancel", handleCardPointerUp);
+    }
+
+    function selectTriggerStep(idx) {
+      appState.activeTriggerStep = idx;
+      renderCurrentScreen();
+    }
+
+    function selectVarType(idx) {
+      appState.activeVarType = idx;
+      renderCurrentScreen();
+    }
+
+    function setQuizFilter(filterName) {
+      appState.quizFilter = filterName;
+      appState.quizIndex = 0;
+      renderCurrentScreen();
+    }
+
+    let suppressNextOptionClick = false;
+
+    function chooseQuizOption(qId, optIdx) {
+      if (suppressNextOptionClick) {
+        suppressNextOptionClick = false;
+        return;
+      }
+      appState.quizAnswers[qId] = optIdx;
+      renderCurrentScreen();
+    }
+
+    function submitStorylineQuiz() {
+      let score = 0;
+      storylineQuizBank.forEach((item) => {
+        if (appState.quizAnswers[item.id] === item.correct) score++;
+      });
+      appState.quizScore = score;
+      appState.quizSubmitted = true;
+      renderCurrentScreen();
+      showToast(`تم تصحيح الاختبار: حصلت على ${score} من ${storylineQuizBank.length}`, "success");
+    }
+
+    function resetStorylineQuiz() {
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      appState.quizScore = 0;
+      appState.quizIndex = 0;
+      appState.quizFilter = "all";
+      renderCurrentScreen();
+      showToast("تمت إعادة ضبط الاختبار.", "info");
+    }
+
+    function openUnitQuizModal() {
+      const meta = screensMeta[appState.currentScreen];
+      const qs = unitQuizzes[meta.unit] || unitQuizzes["مدخل برنامج ستوري لاين"];
+      const titleEl = document.getElementById("unitQuizTitle");
+      const bodyEl = document.getElementById("unitQuizBody");
+      const modal = document.getElementById("unitQuizModal");
+      if (!titleEl || !bodyEl || !modal) return;
+
+      titleEl.textContent = `اختبار تكويني: ${meta.unit}`;
+      bodyEl.innerHTML = qs.map((q, qIdx) => `
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <p class="font-heading font-bold text-sm text-slate-900 dark:text-white">${qIdx + 1}. ${q.q}</p>
+          <div class="space-y-3">
+            ${q.options.map((opt, oIdx) => `
+              <button type="button" onclick="checkMiniQuizAnswer(${qIdx}, ${oIdx}, ${q.correct}, this)" class="w-full text-right p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-xs sm:text-sm transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="miniExplain-${qIdx}" class="hidden p-2.5 rounded-xl text-xs bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200">
+            ${q.explain}
+          </div>
+        </div>
+      `).join("");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function checkMiniQuizAnswer(qIdx, chosen, correct, btnEl) {
+      const parent = btnEl.parentElement;
+      if (!parent) return;
+      Array.from(parent.children).forEach((b, idx) => {
+        b.classList.remove("bg-emerald-600", "bg-rose-600", "text-white", "border-emerald-600", "border-rose-600", "font-bold");
+        if (idx === correct) {
+          b.classList.add("bg-emerald-600", "text-white", "border-emerald-600", "font-bold");
+        } else if (idx === chosen && chosen !== correct) {
+          b.classList.add("bg-rose-600", "text-white", "border-rose-600", "font-bold");
+        }
+      });
+      const exp = document.getElementById(`miniExplain-${qIdx}`);
+      if (exp) exp.classList.remove("hidden");
+    }
+
+    function closeUnitQuizModal() {
+      const modal = document.getElementById("unitQuizModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function goToScreen(index) {
+      if (index < 0 || index >= screensMeta.length) return;
+      appState.currentScreen = index;
+      appState.visited.add(index);
+      renderSidebar();
+      updateHeaderAndProgress();
+      renderCurrentScreen();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      closeSidebarMobile();
+    }
+
+    function updateHeaderAndProgress() {
+      const meta = screensMeta[appState.currentScreen];
+      const total = screensMeta.length;
+      const pct = Math.round(((appState.currentScreen + 1) / total) * 100);
+      const widthPct = ((appState.currentScreen + 1) / total) * 100;
+
+      const screenBadge = document.getElementById("screenBadge");
+      const unitBadge = document.getElementById("unitBadge");
+      const pctText = document.getElementById("progressPercentText");
+      const topBar = document.getElementById("topProgressBar");
+      const mobBar = document.getElementById("mobileProgressBar");
+      const mobText = document.getElementById("mobileProgressText");
+      const visitedBadge = document.getElementById("visitedCounterBadge");
+
+      if (screenBadge) screenBadge.textContent = `شاشة ${appState.currentScreen + 1} من ${total}`;
+      if (unitBadge) unitBadge.textContent = meta.unit;
+      if (pctText) pctText.textContent = `${pct}%`;
+      if (topBar) topBar.style.width = `${widthPct}%`;
+      if (mobBar) mobBar.style.width = `${widthPct}%`;
+      if (mobText) mobText.textContent = `${pct}%`;
+      if (visitedBadge) visitedBadge.textContent = `${appState.visited.size} / ${total}`;
+
+      const pillCounter = document.getElementById("pillCounter");
+      const pillPrevBtn = document.getElementById("pillPrevBtn");
+      const pillNextBtn = document.getElementById("pillNextBtn");
+      if (pillCounter) pillCounter.textContent = `${appState.currentScreen + 1} / ${total}`;
+      if (pillPrevBtn) pillPrevBtn.disabled = appState.currentScreen <= 0;
+      if (pillNextBtn) pillNextBtn.disabled = appState.currentScreen >= total - 1;
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById("sidebarList");
+      if (!list) return;
+      list.innerHTML = screensMeta.map((s) => {
+        const isActive = s.id === appState.currentScreen;
+        const isVisited = appState.visited.has(s.id);
+        return `
+          <button onclick="goToScreen(${s.id})" class="w-full text-right px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs sm:text-sm transition ${
+            isActive
+              ? "bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/25"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
+          }">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs shrink-0 badge-num-center ${
+              isActive
+                ? "bg-white/20 text-white"
+                : isVisited
+                ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+            }">
+              ${isVisited && !isActive ? '<i class="fa-solid fa-check text-[11px]"></i>' : (s.id + 1)}
+            </span>
+            <span class="truncate flex-1">${s.title}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById("sidebarNav");
+      const bd = document.getElementById("sidebarBackdrop");
+      if (!sb || !bd) return;
+      const isClosed = sb.classList.contains("translate-x-full");
+      if (isClosed) {
+        sb.classList.remove("translate-x-full");
+        bd.classList.remove("hidden");
+      } else {
+        sb.classList.add("translate-x-full");
+        bd.classList.add("hidden");
+      }
+    }
+
+    function closeSidebarMobile() {
+      const sb = document.getElementById("sidebarNav");
+      const bd = document.getElementById("sidebarBackdrop");
+      if (sb && window.innerWidth < 1024) sb.classList.add("translate-x-full");
+      if (bd) bd.classList.add("hidden");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle("dark");
+      localStorage.setItem("themeMode", isDark ? "dark" : "light");
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const icon = document.getElementById("themeIcon");
+      if (!icon) return;
+      const isDark = document.documentElement.classList.contains("dark");
+      icon.className = isDark ? "fa-solid fa-sun text-sm leading-none block" : "fa-solid fa-moon text-sm leading-none block";
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastText");
+      const icon = document.getElementById("toastIcon");
+      if (!box || !text || !icon) return;
+      text.textContent = msg;
+      icon.className = type === "success"
+        ? "fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"
+        : "fa-solid fa-circle-info text-indigo-400 text-xl shrink-0";
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3400);
+    }
+
+    const azkarList = [
+      { tag: "صلاة وسلام", text: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ", icon: "fa-mosque" },
+      { tag: "تسبيح وتنزيه", text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ", icon: "fa-star-and-crescent" },
+      { tag: "استغفار وفتح", text: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ", icon: "fa-hands-praying" }
+    ];
+    let azkarIdx = 0;
+    let azkarHideTimer = null;
+
+    function triggerAzkarNotification() {
+      const banner = document.getElementById("azkarBanner");
+      const tagEl = document.getElementById("azkarTag");
+      const textEl = document.getElementById("azkarText");
+      const iconEl = document.getElementById("azkarIcon");
+      if (!banner || !tagEl || !textEl || !iconEl) return;
+
+      const item = azkarList[azkarIdx % azkarList.length];
+      azkarIdx++;
+      tagEl.textContent = item.tag;
+      textEl.textContent = item.text;
+      iconEl.className = `fa-solid ${item.icon} text-base`;
+
+      const timerBar = document.getElementById("azkarTimerBar");
+      if (timerBar) {
+        timerBar.style.transition = "none";
+        timerBar.style.transform = "scaleX(1)";
+        void timerBar.offsetWidth;
+        timerBar.style.transition = "transform 5500ms linear";
+        timerBar.style.transform = "scaleX(0)";
+      }
+
+      banner.classList.remove("azkar-hidden");
+      banner.classList.add("azkar-visible");
+
+      clearTimeout(azkarHideTimer);
+      azkarHideTimer = setTimeout(() => dismissAzkarNotification(), 5500);
+    }
+
+    function dismissAzkarNotification() {
+      const banner = document.getElementById("azkarBanner");
+      if (!banner) return;
+      banner.classList.remove("azkar-visible");
+      banner.classList.add("azkar-hidden");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("themeMode") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+      updateThemeIcon();
+      renderSidebar();
+      updateHeaderAndProgress();
+      renderCurrentScreen();
+      setTimeout(triggerAzkarNotification, 1400);
+      setInterval(triggerAzkarNotification, 35000);
+    });
+  </script>
+</body>
+</html>
